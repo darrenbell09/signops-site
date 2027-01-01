@@ -10,7 +10,7 @@ Static landing page for [SignOps](https://github.com/darrenbell09/signops), the 
 
 - `index.html` — landing page
 - `404.html` — not-found page
-- `styles.css` — layout and tokens
+- `styles.<hash>.css` — layout and tokens (content-hashed)
 - `assets/` — Logo A, product screenshots (WebP + PNG), Open Graph card
 - `fonts/` — self-hosted Inter and JetBrains Mono (woff2) with OFL licenses
 - `_headers` — Cloudflare Pages security and cache headers
