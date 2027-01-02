@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="DEV preview of SignOps features for IT-controlled email signatures.">
+  <title>Features · SignOps DEV</title>
+  <link rel="icon" href="assets/logo-a.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="fonts/InterVariable.4f42802d7f.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="devbar"><div class="container"><span>DEV preview — not the live SignOps site. Claims are limited to SignOps repository evidence.</span><a href="https://signops.darrenbell.net/">View live site</a></div></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="28" height="28" alt=""><span>SignOps</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav aria-label="Site">
+        <a href="features.html" aria-current="page">Features</a><a href="signatures.html">Signatures</a><a href="compare.html">Compare</a><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security</a><a href="https://github.com/darrenbell09/signops">GitHub</a><a class="nav-cta" href="https://signops-designer-demo.vercel.app">Try the designer</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    
+    <section class="page-hero"><div class="container">
+      <p class="kicker">Features</p>
+      <h1>Built for IT. Locked for everyone else.</h1>
+      <p class="lead">SignOps v0.6.0 is a self-hosted FastAPI app. IT signs in with Microsoft Entra ID or Google Workspace. Employees never get a designer.</p>
+    </div></section>
+    <section class="section"><div class="container card-grid">
+      <article class="card"><h3>Visual Signature Designer</h3><p>Drag-and-drop blocks, starter layouts, reply versus new-message layouts, client previews, and an advisory deliverability check. Classic and Raw HTML modes remain.</p></article>
+      <article class="card"><h3>Brand kits</h3><p>Optional kits per subsidiary or email domain inside one tenant. Fallback: employee kit, exact sender domain, template kit, then organization brand.</p></article>
+      <article class="card"><h3>Assignment rules</h3><p>Group and OU rules choose templates. Precedence is override, pin, group, OU, then org default. Sync records drift for IT to review.</p></article>
+      <article class="card"><h3>Legal notices</h3><p>IT publishes versioned legal HTML. A hidden marker stops the server-side notice from stacking on replies.</p></article>
+      <article class="card"><h3>Directory sync</h3><p>Read-only Microsoft Graph or Google Admin SDK sync, plus CSV. Microsoft 365 sync can pick up shared mailboxes. Optional Exchange delegate sync is read-only.</p></article>
+      <article class="card"><h3>Delivery</h3><p>HTML export, Gmail push, Outlook add-in, Exchange Online legal-notice scripts, and a Google Workspace Append footer runbook.</p></article>
+      <article class="card"><h3>Internal vs external</h3><p>Optional Outlook add-in rules can use a compact signature or none when every recipient is on an internal domain.</p></article>
+      <article class="card"><h3>Audit and roles</h3><p>Admin actions are logged. Open-core roles are admin and viewer.</p></article>
+      <article class="card"><h3>Dark mode in email</h3><p>Visual signatures keep a mid-contrast inline baseline and emit allowlisted dark-mode CSS for clients that honor it.</p></article>
+    </div></section>
+    <section class="section"><div class="container split">
+      <div><p class="eyebrow">Directory</p><h2>Connect without writing to the directory.</h2><p class="section-lead">Microsoft 365 connect uses read-only User.Read.All and GroupMember.Read.All. Google Workspace sync uses read-only Admin SDK scopes.</p></div>
+      <div class="frame"><img src="assets/connect.dfcb38e014.png" width="1280" height="800" alt="SignOps Connect a directory page."></div>
+    </div></section>
+    <section class="section"><div class="container">
+      <div class="section-head"><p class="eyebrow">Pro and MSP</p><h2>Commercial extensions live in a private repository.</h2>
+      <p class="section-lead">The public README still points to a Pro / MSP waitlist. The private signops-pro repository is marked v0.1.0-alpha and wraps open core v0.4.0, while the public core is v0.6.0.</p></div>
+      <div class="card-grid">
+        <article class="card"><span class="badge">Pro</span><h3>Scheduled campaign banners</h3><p>Private Pro code includes scheduled banners, weighted rotation, and zero-PII click counts. Open core can place a static banner or CTA in a template.</p></article>
+        <article class="card"><span class="badge">Pro</span><h3>Advanced governance</h3><p>Private Pro code includes domain allowlists, change-alert webhooks, two-person approval, granular RBAC, SIEM audit, and SAML SSO.</p></article>
+        <article class="card"><span class="badge">MSP</span><h3>Multi-tenant consoles</h3><p>Private Pro code includes isolated tenant containers and an MSP console. Hosted SaaS is described as optional and later.</p></article>
+      </div>
+    </div></section>
+    
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="22" height="22" alt=""><span>SignOps</span></a>
+        <p class="footer-copy">DEV preview. Open-source SignOps is Apache 2.0. Production stays on the current live site until a reviewed merge.</p>
+      </div>
+      <div><h2>Product</h2><a href="features.html">Features</a><a href="signatures.html">Example signatures</a><a href="compare.html">SignOps vs Exclaimer</a></div>
+      <div><h2>Evaluate</h2><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security and hosting</a></div>
+      <div><h2>Run it</h2><a href="https://github.com/darrenbell09/signops">GitHub</a><a href="https://github.com/darrenbell09/signops/releases/latest">Latest release</a><a href="https://github.com/darrenbell09/signops/blob/main/docs/getting-started.md">Setup docs</a></div>
+      <div><h2>Try</h2><a href="https://signops-designer-demo.vercel.app">Live designer</a><a href="https://github.com/darrenbell09/signops/issues/new?template=pro_msp_waitlist.yml">Pro / MSP waitlist</a></div>
+    </div>
+    <div class="container footer-copy">© SignOps · DEV branch preview · Live site: signops.darrenbell.net</div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
