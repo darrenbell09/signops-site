@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { CtaBand } from "@/components/page-hero"
+import { HeroStage } from "@/components/hero-stage"
 import { ClientFrame } from "@/components/signature-card"
 import { SIGNATURES } from "@/data/signatures"
 import { cn } from "cn"
@@ -14,7 +15,7 @@ export function HomePage() {
   return (
     <>
       <section className="border-b border-border">
-        <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[0.78fr_1.22fr] lg:py-16">
+        <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[0.72fr_1.28fr] lg:py-16">
           <BlurFade>
             <div className="flex flex-wrap gap-2">
               <Badge variant="secondary">Microsoft 365</Badge>
@@ -38,21 +39,7 @@ export function HomePage() {
             <p className="mt-4 text-sm text-slate">Apache 2.0 · Read-only directory sync · No per-licensed-user fee</p>
           </BlurFade>
           <BlurFade delay={0.08}>
-            <figure className="overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_1px_0_rgba(23,25,28,0.04)]">
-              <div className="flex items-center gap-2 border-b border-border bg-mist px-3 py-2">
-                <span className="size-2.5 rounded-full bg-[#d9d6cf]" />
-                <span className="size-2.5 rounded-full bg-[#d9d6cf]" />
-                <span className="size-2.5 rounded-full bg-[#d9d6cf]" />
-                <span className="ml-2 truncate text-xs text-slate">SignOps designer · Outlook desktop preview</span>
-              </div>
-              <img
-                src="/assets/designer-signature.webp"
-                width={1540}
-                height={1030}
-                alt="Signature built in the SignOps designer: photo, name, title, company logo, contact details, social icons, and a campaign banner"
-                className="block h-auto w-full"
-              />
-            </figure>
+            <HeroStage />
           </BlurFade>
         </div>
       </section>

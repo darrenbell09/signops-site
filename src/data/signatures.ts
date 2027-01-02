@@ -7,12 +7,30 @@ export type SignatureExample = {
   department: string
   email: string
   phone: string
+  website: string
   photo: string
   logo: string
   banner: string
   bannerAlt: string
   brand: string
   legal?: string
+}
+
+export const HERO_SIGNATURE: SignatureExample = {
+  id: "brightharbor",
+  tag: "operations",
+  company: "Bright Harbor Co",
+  person: "Nia Voss",
+  title: "VP Engineering",
+  department: "Engineering",
+  email: "nia.voss@brightharbor.example",
+  phone: "+1 555 010 0142",
+  website: "brightharbor.example",
+  photo: "/assets/signatures/photo-nia.png",
+  logo: "/assets/signatures/logo-brightharbor.png",
+  banner: "/assets/signatures/banner-brightharbor.png",
+  bannerAlt: "Q1 operations briefing campaign banner",
+  brand: "#0B3D2E",
 }
 
 export const SIGNATURES: SignatureExample[] = [
@@ -25,6 +43,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Product",
     email: "maya.chen@northline.example",
     phone: "+1 555 014 2201",
+    website: "northline.example",
     photo: "/assets/signatures/photo-maya.png",
     logo: "/assets/signatures/logo-northline.png",
     banner: "/assets/signatures/banner-northline.png",
@@ -40,6 +59,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Field services",
     email: "james.okonkwo@harborpine.example",
     phone: "+1 555 019 4410",
+    website: "harborpine.example",
     photo: "/assets/signatures/photo-james.png",
     logo: "/assets/signatures/logo-harbor.png",
     banner: "/assets/signatures/banner-harbor.png",
@@ -55,6 +75,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Legal",
     email: "priya.shah@meridian.example",
     phone: "+1 555 017 9088",
+    website: "meridian.example",
     photo: "/assets/signatures/photo-priya.png",
     logo: "/assets/signatures/logo-meridian.png",
     banner: "/assets/signatures/banner-meridian.png",
@@ -71,6 +92,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Operations",
     email: "luis.ortega@atlasfield.example",
     phone: "+1 555 013 7740",
+    website: "atlasfield.example",
     photo: "/assets/signatures/photo-luis.png",
     logo: "/assets/signatures/logo-atlas.png",
     banner: "/assets/signatures/banner-atlas.png",
@@ -86,6 +108,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Finance",
     email: "leila.haddad@oakriver.example",
     phone: "+1 555 016 4402",
+    website: "oakriver.example",
     photo: "/assets/signatures/photo-leila.png",
     logo: "/assets/signatures/logo-oak.png",
     banner: "/assets/signatures/banner-oak.png",
@@ -101,6 +124,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Programs",
     email: "owen.hale@brightline.example",
     phone: "+1 555 012 6630",
+    website: "brightline.example",
     photo: "/assets/signatures/photo-owen.png",
     logo: "/assets/signatures/logo-brightline.png",
     banner: "/assets/signatures/banner-brightline.png",
@@ -116,6 +140,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Brand",
     email: "amina.cole@cedar.example",
     phone: "+1 555 018 2294",
+    website: "cedar.example",
     photo: "/assets/signatures/photo-amina.png",
     logo: "/assets/signatures/logo-cedar.png",
     banner: "/assets/signatures/banner-cedar.png",
@@ -131,6 +156,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Operations",
     email: "hana.berg@solace.example",
     phone: "+1 555 011 5082",
+    website: "solace.example",
     photo: "/assets/signatures/photo-hana.png",
     logo: "/assets/signatures/logo-solace.png",
     banner: "/assets/signatures/banner-solace.png",
@@ -146,6 +172,7 @@ export const SIGNATURES: SignatureExample[] = [
     department: "Operations",
     email: "kenji.sato@northwind.example",
     phone: "+1 555 015 3371",
+    website: "northwind.example",
     photo: "/assets/signatures/photo-kenji.png",
     logo: "/assets/signatures/logo-northwind.png",
     banner: "/assets/signatures/banner-northwind.png",
