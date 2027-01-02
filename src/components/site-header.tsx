@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, NavLink } from "react-router-dom"
-import { MenuIcon, SearchIcon } from "lucide-react"
+import { MenuIcon, SearchIcon, XIcon } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Drawer,
@@ -124,9 +124,14 @@ export function SiteHeader() {
                 <MenuIcon />
               </DrawerTrigger>
               <DrawerContent className="w-[min(100%,22rem)]">
-                <DrawerHeader>
+                <DrawerHeader className="relative pr-12">
                   <DrawerTitle>Menu</DrawerTitle>
                   <DrawerDescription>SignOps DEV pages</DrawerDescription>
+                  <DrawerClose
+                    render={<Button variant="outline" size="icon" className="absolute top-3 right-3" aria-label="Close menu" />}
+                  >
+                    <XIcon />
+                  </DrawerClose>
                 </DrawerHeader>
                 <nav className="flex flex-col gap-1 overflow-y-auto p-4" aria-label="Mobile">
                   {[...productLinks, ...evaluateLinks].map((item) => (

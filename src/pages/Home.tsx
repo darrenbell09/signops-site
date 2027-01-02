@@ -14,14 +14,14 @@ export function HomePage() {
   return (
     <>
       <section className="border-b border-border">
-        <div className="wrap grid items-center gap-10 py-14 lg:grid-cols-[0.82fr_1.18fr] lg:py-20">
+        <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-[0.78fr_1.22fr] lg:py-16">
           <BlurFade>
             <div className="flex flex-wrap gap-2">
               <Badge variant="secondary">Microsoft 365</Badge>
               <Badge variant="secondary">Google Workspace</Badge>
               <Badge variant="secondary">Self-hosted</Badge>
             </div>
-            <h1 className="mt-5 max-w-xl text-4xl leading-[1.12] text-ink sm:text-6xl">
+            <h1 className="mt-5 max-w-xl text-4xl leading-[1.12] text-ink sm:text-5xl lg:text-6xl">
               Company signatures, owned by IT.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-slate">
@@ -43,17 +43,34 @@ export function HomePage() {
                 <span className="size-2.5 rounded-full bg-[#d9d6cf]" />
                 <span className="size-2.5 rounded-full bg-[#d9d6cf]" />
                 <span className="size-2.5 rounded-full bg-[#d9d6cf]" />
-                <span className="ml-2 truncate text-xs text-slate">SignOps designer · Bright Harbor sample data</span>
+                <span className="ml-2 truncate text-xs text-slate">SignOps designer · Outlook desktop preview</span>
               </div>
               <img
-                src="/assets/designer-hero.webp"
-                width={1600}
-                height={1000}
-                alt="SignOps designer with a full signature: photo, name, title, company logo, contact details, social icons, and a campaign banner"
+                src="/assets/designer-signature.webp"
+                width={1540}
+                height={1030}
+                alt="Signature built in the SignOps designer: photo, name, title, company logo, contact details, social icons, and a campaign banner"
                 className="block h-auto w-full"
               />
             </figure>
           </BlurFade>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-fog py-16">
+        <div className="wrap">
+          <p className="text-sm text-slate">Designer</p>
+          <h2 className="mt-2 max-w-3xl text-3xl text-ink sm:text-4xl">The real designer, with a full signature loaded.</h2>
+          <p className="mt-3 max-w-2xl text-slate">Blocks for logo, photo, name, contact rows, social icons, and a banner. Outlook desktop, web, and mobile previews stay in the same editor.</p>
+          <figure className="mt-8 overflow-hidden rounded-[24px] border border-border bg-white">
+            <img
+              src="/assets/designer-hero.webp"
+              width={1600}
+              height={1000}
+              alt="SignOps designer showing the Bright Harbor signature with photo, logo, contact details, social icons, and campaign banner"
+              className="block h-auto w-full"
+            />
+          </figure>
         </div>
       </section>
 
