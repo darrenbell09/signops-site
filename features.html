@@ -3,73 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="DEV preview of SignOps features for IT-controlled email signatures.">
+  <meta name="description" content="DEV preview of SignOps features.">
   <title>Features · SignOps DEV</title>
   <link rel="icon" href="assets/logo-a.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="fonts/InterVariable.4f42802d7f.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
-  
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="devbar"><div class="container"><span>DEV preview — not the live SignOps site. Claims are limited to SignOps repository evidence.</span><a href="https://signops.darrenbell.net/">View live site</a></div></div>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="28" height="28" alt=""><span>SignOps</span></a>
-      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="nav" id="site-nav" data-nav aria-label="Site">
-        <a href="features.html" aria-current="page">Features</a><a href="signatures.html">Signatures</a><a href="compare.html">Compare</a><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security</a><a href="https://github.com/darrenbell09/signops">GitHub</a><a class="nav-cta" href="https://signops-designer-demo.vercel.app">Try the designer</a>
+  <div class="devbar"><div class="wrap"><span>DEV preview — not the live SignOps site. Claims stay limited to repository evidence.</span><a href="https://signops.darrenbell.net/">View live site</a></div></div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="30" height="30" alt=""><span>SignOps</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+      <nav class="nav" data-nav aria-label="Site">
+        <div class="nav-drop" data-drop>
+          <button type="button" aria-expanded="false">Product</button>
+          <div class="mega">
+            <div><h3>Product</h3><a href="features.html">Features</a><a href="signatures.html">Signature gallery</a><a href="compare.html">SignOps vs Exclaimer</a></div>
+            <div><h3>Evaluate</h3><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security and hosting</a></div>
+            <div class="mega-promo"><img src="assets/designer.0155e7c779.png" alt=""><strong>Try the designer</strong><p>Open the Outlook-safe designer in your browser. No install.</p><a href="https://signops-designer-demo.vercel.app">Open designer →</a></div>
+          </div>
+        </div>
+        <a href="features.html" aria-current="page">Features</a>
+        <a href="signatures.html">Signatures</a>
+        <a href="compare.html">Compare</a>
+        <a href="getting-started.html">Get started</a>
+        <div class="header-cta">
+          <a class="btn btn-ghost" href="https://github.com/darrenbell09/signops">GitHub</a>
+          <a class="btn btn-copper" href="https://signops-designer-demo.vercel.app">Try the designer</a>
+        </div>
       </nav>
     </div>
   </header>
   <main id="main">
-    
-    <section class="page-hero"><div class="container">
-      <p class="kicker">Features</p>
-      <h1>Built for IT. Locked for everyone else.</h1>
-      <p class="lead">SignOps v0.6.0 is a self-hosted FastAPI app. IT signs in with Microsoft Entra ID or Google Workspace. Employees never get a designer.</p>
-    </div></section>
-    <section class="section"><div class="container card-grid">
-      <article class="card"><h3>Visual Signature Designer</h3><p>Drag-and-drop blocks, starter layouts, reply versus new-message layouts, client previews, and an advisory deliverability check. Classic and Raw HTML modes remain.</p></article>
-      <article class="card"><h3>Brand kits</h3><p>Optional kits per subsidiary or email domain inside one tenant. Fallback: employee kit, exact sender domain, template kit, then organization brand.</p></article>
-      <article class="card"><h3>Assignment rules</h3><p>Group and OU rules choose templates. Precedence is override, pin, group, OU, then org default. Sync records drift for IT to review.</p></article>
-      <article class="card"><h3>Legal notices</h3><p>IT publishes versioned legal HTML. A hidden marker stops the server-side notice from stacking on replies.</p></article>
-      <article class="card"><h3>Directory sync</h3><p>Read-only Microsoft Graph or Google Admin SDK sync, plus CSV. Microsoft 365 sync can pick up shared mailboxes. Optional Exchange delegate sync is read-only.</p></article>
-      <article class="card"><h3>Delivery</h3><p>HTML export, Gmail push, Outlook add-in, Exchange Online legal-notice scripts, and a Google Workspace Append footer runbook.</p></article>
-      <article class="card"><h3>Internal vs external</h3><p>Optional Outlook add-in rules can use a compact signature or none when every recipient is on an internal domain.</p></article>
-      <article class="card"><h3>Audit and roles</h3><p>Admin actions are logged. Open-core roles are admin and viewer.</p></article>
-      <article class="card"><h3>Dark mode in email</h3><p>Visual signatures keep a mid-contrast inline baseline and emit allowlisted dark-mode CSS for clients that honor it.</p></article>
-    </div></section>
-    <section class="section"><div class="container split">
-      <div><p class="eyebrow">Directory</p><h2>Connect without writing to the directory.</h2><p class="section-lead">Microsoft 365 connect uses read-only User.Read.All and GroupMember.Read.All. Google Workspace sync uses read-only Admin SDK scopes.</p></div>
-      <div class="frame"><img src="assets/connect.dfcb38e014.png" width="1280" height="800" alt="SignOps Connect a directory page."></div>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="section-head"><p class="eyebrow">Pro and MSP</p><h2>Commercial extensions live in a private repository.</h2>
-      <p class="section-lead">The public README still points to a Pro / MSP waitlist. The private signops-pro repository is marked v0.1.0-alpha and wraps open core v0.4.0, while the public core is v0.6.0.</p></div>
-      <div class="card-grid">
-        <article class="card"><span class="badge">Pro</span><h3>Scheduled campaign banners</h3><p>Private Pro code includes scheduled banners, weighted rotation, and zero-PII click counts. Open core can place a static banner or CTA in a template.</p></article>
-        <article class="card"><span class="badge">Pro</span><h3>Advanced governance</h3><p>Private Pro code includes domain allowlists, change-alert webhooks, two-person approval, granular RBAC, SIEM audit, and SAML SSO.</p></article>
-        <article class="card"><span class="badge">MSP</span><h3>Multi-tenant consoles</h3><p>Private Pro code includes isolated tenant containers and an MSP console. Hosted SaaS is described as optional and later.</p></article>
-      </div>
-    </div></section>
-    
+<section class="page-hero visual"><div class="wrap">
+  <div><p class="kicker">Features</p><h1>The console IT uses to lock every signature.</h1><p class="lead">Design the template, sync people, assign by group or OU, then deliver through Gmail push, the Outlook add-in, or export.</p><div class="cta-row"><a class="btn btn-copper" href="https://signops-designer-demo.vercel.app">Try the designer</a><a class="btn btn-ghost" href="signatures.html">See signatures</a></div></div>
+  <div class="product-stage"><div class="shot"><img src="assets/designer.0155e7c779.png" alt="SignOps visual signature designer"></div></div>
+</div></section>
+<section class="section"><div class="wrap feature-stack">
+  <div class="split reveal"><div><p class="kicker">Designer</p><h2>Locked visual design, with client previews.</h2><p class="section-lead">IT designs from blocks, then previews Outlook desktop, web, and mobile, in light and dark. A deliverability check is advisory.</p></div><div class="product-stage"><div class="shot"><img src="assets/designer.0155e7c779.png" alt="SignOps designer"></div></div></div>
+  <div class="split rev reveal"><div class="product-stage navy"><div class="shot"><img src="assets/connect.dfcb38e014.png" alt="Directory connect"></div></div><div><p class="kicker">Directory sync</p><h2>Read-only pull of people, groups, and OUs.</h2><p class="section-lead">Microsoft 365 and Google Workspace sync never writes to the directory. CSV import is also available.</p></div></div>
+  <div class="split reveal"><div><p class="kicker">Assignment rules</p><h2>Groups and OUs choose the template.</h2><p class="section-lead">Precedence is override, pin, group, OU, then org default. Sync records drift for IT to review.</p></div>
+    <div class="product-stage sand"><div class="ui"><div class="ui-bar"><i></i><i></i><i></i> Assignment rules</div><div class="mock-app"><div class="mock-side"><b>Overview</b><b>Signatures</b><b class="on">Assignment rules</b><b>Employees</b></div><div class="rule-board"><div class="rule-node"><i>1</i><div><b>Override · Maya Chen</b><small>Wins over every other rule</small></div><span class="pill">Pinned</span></div><div class="rule-node"><i>2</i><div><b>Group · Sales</b><small>Directory group match</small></div><span class="pill">Sales signature</span></div><div class="rule-node"><i>3</i><div><b>OU · Field</b><small>Organizational unit match</small></div><span class="pill">Field signature</span></div><div class="rule-node"><i>4</i><div><b>Org default</b><small>Used when nothing else matches</small></div><span class="pill">Company standard</span></div><div class="rule-node"><i>!</i><div><b>Drift after sync</b><small>IT reviews before the next publish</small></div><span class="pill warn">Review</span></div></div></div></div></div></div>
+  <div class="split rev reveal"><div class="product-stage"><div class="ui"><div class="ui-bar"><i></i><i></i><i></i> Brand kits</div><div class="kit-cards"><article class="kit-card"><header><span>Northline kit</span><span class="pill">northline.example</span></header><div class="swatches"><span style="background:#0F3D5C"></span><span style="background:#d4652f"></span></div><div class="kit-preview"><strong style="color:#0F3D5C">Maya Chen</strong>VP, Product · Northline Analytics</div></article><article class="kit-card"><header><span>Harbor kit</span><span class="pill">harborpine.example</span></header><div class="swatches"><span style="background:#1B4D3E"></span><span style="background:#c4a46a"></span></div><div class="kit-preview"><strong style="color:#1B4D3E">James Okonkwo</strong>Account Director · Harbor & Pine</div></article><article class="kit-card"><header><span>Fallback order</span></header><p>Employee kit, exact sender domain, template kit, then organization brand.</p></article><article class="kit-card"><header><span>One tenant</span></header><p>Subsidiaries keep their own logos, colors, and banners.</p></article></div></div></div>
+    <div><p class="kicker">Brand kits</p><h2>Subsidiaries and domains in one tenant.</h2><p class="section-lead">Fallback order: employee kit, exact sender domain, template kit, then organization brand.</p></div></div>
+  <div class="split reveal"><div><p class="kicker">Legal notices</p><h2>Versioned text, with a hidden marker.</h2><p class="section-lead">IT publishes the notice. The marker stops the server-side notice from stacking on replies.</p></div>
+    <div class="product-stage sand"><div class="ui"><div class="ui-bar"><i></i><i></i><i></i> Legal notice versions</div><div class="notice-stack"><div class="notice-ver on"><span>v4 published · 12 Mar</span><span class="pill">Active</span></div><div class="notice-ver"><span>v3 · 02 Feb</span><span>Retired</span></div><div class="notice-ver"><span>v2 · 11 Jan</span><span>Retired</span></div><div class="notice-copy">This message is confidential and intended only for the named recipient. The hidden marker keeps later replies from stacking another copy.</div></div></div></div></div>
+  <div class="split rev reveal"><div class="product-stage navy"><div class="ui"><div class="ui-bar"><i></i><i></i><i></i> Gmail push preview</div><div class="gmail-list"><div class="gmail-user"><img src="assets/signatures/photo-maya.png" alt=""><div><b>Maya Chen</b><small>Current: no signature · After push: company standard</small></div><span class="pill">Update</span></div><div class="gmail-user"><img src="assets/signatures/photo-james.png" alt=""><div><b>James Okonkwo</b><small>Current: no signature · After push: field signature</small></div><span class="pill">Update</span></div><div class="gmail-user"><img src="assets/signatures/photo-priya.png" alt=""><div><b>Priya Shah</b><small>Current: company standard · After push: legal signature</small></div><span class="pill">Update</span></div></div><div class="confirm-bar"><span>12 users in preview</span><span>Confirm count required</span></div></div></div>
+    <div><p class="kicker">Gmail push</p><h2>Preview the diff, then confirm the count.</h2><p class="section-lead">SignOps writes signatures with gmail.settings.basic. Nothing is written until IT confirms.</p></div></div>
+  <div class="split reveal"><div><p class="kicker">Outlook add-in</p><h2>Insert the signature on compose.</h2><p class="section-lead">The add-in is off by default and holds no Microsoft Graph permission. Docs record live verification in Outlook on the web. Test other clients in your tenant.</p></div>
+    <div class="product-stage"><div class="outlook-shell"><div class="outlook-ribbon"><span>New message</span><span>Insert signature</span><span>From Maya Chen</span></div><div class="outlook-fields">To · Subject · Outlook on the web compose</div><div class="compose"><div class="pad"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
+      <tr>
+        <td width="64" style="width:64px;padding:0 12px 0 0;vertical-align:top;"><img class="photo" src="assets/signatures/photo-maya.png" width="64" height="64" alt="Fictional portrait of Maya Chen" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="vertical-align:top;border-left:3px solid #0F3D5C;padding-left:12px;">
+          <div style="font-size:16px;font-weight:bold;color:#0F3D5C;">Maya Chen</div>
+          <div style="font-size:13px;">VP, Product · Northline Analytics</div>
+          <div style="font-size:12px;padding-top:5px;">maya.chen@northline.example · +1 555 014 2201</div>
+          <div style="padding-top:8px;"><img src="assets/signatures/logo-northline.png" width="148" height="49" alt="" style="display:block;border:0;"></div>
+          <div style="padding-top:8px;"><img src="assets/signatures/icon-web.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"><img src="assets/signatures/icon-in.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"></div>
+        </td>
+      </tr>
+      <tr><td colspan='2' style='padding-top:12px;'><img src='assets/signatures/banner-northline.png' width='460' height='75' alt='' style='display:block;border:0;max-width:100%;height:auto;'></td></tr>
+    </table></div></div><div class="ui-body"><div class="row"><span>Event</span><span>On new message</span></div><div class="row"><span>From change</span><span>Swap signature</span></div><div class="row"><span>Internal mail</span><span>Optional compact or none</span></div><div class="row"><span>Default</span><span class="pill warn">Off until enabled</span></div></div></div></div></div>
+</div></section>
+<section class="section tint"><div class="wrap reveal"><div class="head"><p class="kicker">Pro and MSP</p><h2>Commercial extensions are labeled, and separate.</h2><p class="section-lead">Private signops-pro is v0.1.0-alpha and wraps open core v0.4.0. The public core is v0.6.0. The public README still points to a waitlist.</p></div>
+  <div class="note-grid">
+    <article class="note-card"><h3>Open core</h3><p class="section-lead">v0.6.0. Designer, directory sync, rules, brand kits, Gmail push, Outlook add-in, legal notices.</p></article>
+    <article class="note-card"><h3>Pro alpha</h3><p class="section-lead">Private repository. Scheduled campaigns are listed there, not in the public core.</p></article>
+    <article class="note-card"><h3>MSP alpha</h3><p class="section-lead">Private and early. This site does not sell an MSP plan.</p></article>
+    <article class="note-card"><h3>Waitlist</h3><p class="section-lead">The public README points to a GitHub waitlist issue, not a checkout.</p></article>
+  </div>
+</div></section>
+<section class="cta"><div class="wrap"><div class="cta-card">
+  <div class="collage" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <h2>See the signatures those templates can produce.</h2>
+  <p>The gallery uses fictional people and Outlook-safe HTML.</p>
+  <div class="cta-row"><a class="btn btn-copper" href="signatures.html">Open the gallery</a><a class="btn btn-light" href="compare.html">Compare with Exclaimer</a></div>
+</div></div></section>
+
   </main>
   <footer class="footer">
-    <div class="container footer-grid">
+    <div class="wrap footer-grid">
       <div>
-        <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="22" height="22" alt=""><span>SignOps</span></a>
-        <p class="footer-copy">DEV preview. Open-source SignOps is Apache 2.0. Production stays on the current live site until a reviewed merge.</p>
+        <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="24" height="24" alt=""><span>SignOps</span></a>
+        <p class="footer-copy">Open-source email signatures, owned by IT. DEV preview only.</p>
+        <p style="margin-top:14px;"><a class="btn btn-copper" href="https://github.com/darrenbell09/signops">Get it on GitHub</a></p>
       </div>
-      <div><h2>Product</h2><a href="features.html">Features</a><a href="signatures.html">Example signatures</a><a href="compare.html">SignOps vs Exclaimer</a></div>
-      <div><h2>Evaluate</h2><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security and hosting</a></div>
+      <div><h2>Product</h2><a href="features.html">Features</a><a href="signatures.html">Signature gallery</a><a href="compare.html">Compare</a></div>
+      <div><h2>Evaluate</h2><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security</a></div>
       <div><h2>Run it</h2><a href="https://github.com/darrenbell09/signops">GitHub</a><a href="https://github.com/darrenbell09/signops/releases/latest">Latest release</a><a href="https://github.com/darrenbell09/signops/blob/main/docs/getting-started.md">Setup docs</a></div>
-      <div><h2>Try</h2><a href="https://signops-designer-demo.vercel.app">Live designer</a><a href="https://github.com/darrenbell09/signops/issues/new?template=pro_msp_waitlist.yml">Pro / MSP waitlist</a></div>
+      <div><h2>Honest notes</h2><a href="compare.html">What SignOps does not claim</a><a href="https://github.com/darrenbell09/signops/issues/new?template=pro_msp_waitlist.yml">Pro / MSP waitlist</a></div>
     </div>
-    <div class="container footer-copy">© SignOps · DEV branch preview · Live site: signops.darrenbell.net</div>
+    <div class="wrap footer-copy">© SignOps · Apache 2.0 open core · Microsoft 365 and Google Workspace · Live site remains at signops.darrenbell.net</div>
   </footer>
   <script src="js/site.js"></script>
 </body>

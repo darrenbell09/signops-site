@@ -3,157 +3,211 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="DEV preview of SignOps, the open-source self-hosted email signature app for IT.">
-  <title>SignOps DEV · Company email signatures, owned by IT</title>
+  <meta name="description" content="DEV preview of SignOps.">
+  <title>SignOps DEV · Company signatures, owned by IT</title>
   <link rel="icon" href="assets/logo-a.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="fonts/InterVariable.4f42802d7f.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
-  
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="devbar"><div class="container"><span>DEV preview — not the live SignOps site. Claims are limited to SignOps repository evidence.</span><a href="https://signops.darrenbell.net/">View live site</a></div></div>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="28" height="28" alt=""><span>SignOps</span></a>
-      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="nav" id="site-nav" data-nav aria-label="Site">
-        <a href="features.html">Features</a><a href="signatures.html">Signatures</a><a href="compare.html">Compare</a><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security</a><a href="https://github.com/darrenbell09/signops">GitHub</a><a class="nav-cta" href="https://signops-designer-demo.vercel.app">Try the designer</a>
+  <div class="devbar"><div class="wrap"><span>DEV preview — not the live SignOps site. Claims stay limited to repository evidence.</span><a href="https://signops.darrenbell.net/">View live site</a></div></div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="30" height="30" alt=""><span>SignOps</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+      <nav class="nav" data-nav aria-label="Site">
+        <div class="nav-drop" data-drop>
+          <button type="button" aria-expanded="false">Product</button>
+          <div class="mega">
+            <div><h3>Product</h3><a href="features.html">Features</a><a href="signatures.html">Signature gallery</a><a href="compare.html">SignOps vs Exclaimer</a></div>
+            <div><h3>Evaluate</h3><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security and hosting</a></div>
+            <div class="mega-promo"><img src="assets/designer.0155e7c779.png" alt=""><strong>Try the designer</strong><p>Open the Outlook-safe designer in your browser. No install.</p><a href="https://signops-designer-demo.vercel.app">Open designer →</a></div>
+          </div>
+        </div>
+        <a href="features.html">Features</a>
+        <a href="signatures.html">Signatures</a>
+        <a href="compare.html">Compare</a>
+        <a href="getting-started.html">Get started</a>
+        <div class="header-cta">
+          <a class="btn btn-ghost" href="https://github.com/darrenbell09/signops">GitHub</a>
+          <a class="btn btn-copper" href="https://signops-designer-demo.vercel.app">Try the designer</a>
+        </div>
       </nav>
     </div>
   </header>
   <main id="main">
-    
-    <section class="hero"><div class="container hero-grid">
-      <div>
-        <p class="kicker">Open source · Self-hosted · Built for IT</p>
-        <h1>Company email signatures, owned by IT.</h1>
-        <p class="lead">SignOps is the open-source control plane IT runs on its own server. Design locked signatures, fill them from Microsoft&nbsp;365 or Google&nbsp;Workspace, and roll them out without asking people to paste HTML.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/darrenbell09/signops">Get it on GitHub</a>
-          <a class="btn btn-secondary" href="signatures.html">See example signatures</a>
-        </div>
-        <p class="hero-meta"><span>Apache 2.0</span><span>Read-only directory sync</span><span>No per-licensed-user fee</span></p>
-      </div>
-      <figure class="mail">
-        <div class="mail-bar"><i></i><i></i><i></i><span>New message · Northline Analytics</span></div>
-        <div class="mail-body">Thanks for the time today. I’ll send the forecast pack after standup.</div>
-        <div class="mail-sig">
-<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
-  <tr>
-    <td width="80" style="width:80px;padding:0 16px 0 0;vertical-align:top;"><img src="assets/signatures/photo-maya.png" width="80" height="80" alt="Fictional portrait of Maya Chen" style="display:block;border:0;"></td>
-    <td style="vertical-align:top;border-left:3px solid #0F3D5C;padding:0 0 0 16px;">
-      <div style="font-size:17px;line-height:22px;font-weight:bold;color:#0F3D5C;">Maya Chen</div>
-      <div style="font-size:13px;line-height:18px;color:#3B4A55;">VP, Product · Northline Analytics</div>
-      <div style="font-size:12px;line-height:18px;padding-top:6px;"><a href="mailto:maya.chen@northline.example" style="color:#0F3D5C;text-decoration:none;">maya.chen@northline.example</a> · +1 555 014 2201</div>
-      <div style="padding-top:10px;"><img src="assets/signatures/logo-northline.png" width="168" height="56" alt="Northline Analytics placeholder logo" style="display:block;border:0;"></div>
-      <div style="padding-top:10px;">
-        <a href="https://northline.example" style="text-decoration:none;"><img src="assets/signatures/icon-web.png" width="24" height="24" alt="Website" style="border:0;display:inline-block;"></a>
-        <a href="https://northline.example/in" style="text-decoration:none;"><img src="assets/signatures/icon-in.png" width="24" height="24" alt="Profile" style="border:0;display:inline-block;"></a>
-      </div>
-    </td>
-  </tr>
-  <tr><td colspan="2" style="padding-top:14px;"><a href="https://northline.example/briefing"><img src="assets/signatures/banner-northline.png" width="520" height="90" alt="Q1 operations briefing banner" style="display:block;border:0;max-width:100%;height:auto;"></a></td></tr>
-  <tr><td colspan="2" style="padding-top:10px;font-size:11px;line-height:15px;color:#5C6662;">This message is confidential and intended only for the addressee. If you received it in error, please delete it and notify Northline Analytics.</td></tr>
-</table>
-</div>
-        <p class="mail-note">Fictional example in table-based, Outlook-safe HTML — the same kind of markup SignOps renders.</p>
-      </figure>
-    </div></section>
-    <section class="trust"><div class="container trust-row">
-      <div class="trust-item"><strong>IT owns the template</strong><span>Employees do not design signatures.</span></div>
-      <div class="trust-item"><strong>Microsoft 365 and Google</strong><span>Directory sync and delivery paths for both.</span></div>
-      <div class="trust-item"><strong>Runs in your cloud</strong><span>No SignOps-hosted service in the open core.</span></div>
-      <div class="trust-item"><strong>Honest coverage</strong><span>Full signatures and legal notices use different paths.</span></div>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="section-head">
-        <p class="eyebrow">What buyers ask for first</p>
-        <h2>The jobs IT hires signature software to do.</h2>
-        <p class="section-lead">Reviews of Exclaimer, CodeTwo, and similar tools keep returning to central control, consistent branding, directory-filled details, and rollout that does not depend on every employee. SignOps is built around those jobs, with the limits stated on this site.</p>
-      </div>
-      <div class="priority-grid">
-        <article class="card"><span class="num">01</span><h3>Central IT control</h3><p>IT owns templates, brand kits, legal notices, and assets, then publishes locked layouts.</p></article>
-        <article class="card"><span class="num">02</span><h3>Consistent branding</h3><p>A visual designer, Classic toggles, or Raw HTML produce table-based HTML. Multi-brand kits cover subsidiaries or domains in one tenant.</p></article>
-        <article class="card"><span class="num">03</span><h3>Directory-filled details</h3><p>Names, titles, and contact fields come from CSV, Microsoft&nbsp;365, or Google&nbsp;Workspace. Sync is read-only.</p></article>
-        <article class="card"><span class="num">04</span><h3>Department and group rules</h3><p>Assignment rules map groups and OUs to templates. Optional Outlook rules can shorten or omit the signature on internal-only mail.</p></article>
-        <article class="card"><span class="num">05</span><h3>Microsoft 365 and Google Workspace</h3><p>Outlook add-in insertion, Gmail signature push with preview and confirm, and a server-side legal notice path for each platform.</p></article>
-        <article class="card"><span class="num">06</span><h3>Self-hosted, no SignOps relay</h3><p>Full signatures are not stamped by sending mail through a SignOps cloud. Legal notices can be applied on your own mail platform.</p></article>
-      </div>
-    </div></section>
-    <section class="section"><div class="container split">
-      <div>
-        <p class="eyebrow">How it works</p>
-        <h2>Design once. Fill from the directory. Deliver from IT.</h2>
-        <p class="section-lead">The open-source core is a complete single-organization install.</p>
-      </div>
-      <ol class="steps">
-        <li class="step"><b>1</b><div><h3>Connect people</h3><p>Import a CSV, or sync licensed users, groups, and OUs from Microsoft&nbsp;365 or Google&nbsp;Workspace.</p></div></li>
-        <li class="step"><b>2</b><div><h3>Design the locked signature</h3><p>Preview as a person, as a new email or a reply, in light and dark, with Outlook desktop, web, and mobile simulations.</p></div></li>
-        <li class="step"><b>3</b><div><h3>Assign by rule</h3><p>Group and OU rules choose the template. Brand kits can follow the sender domain.</p></div></li>
-        <li class="step"><b>4</b><div><h3>Roll out</h3><p>Gmail push, Outlook add-in, HTML export, and optional server-side legal notices.</p></div></li>
-      </ol>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Example signatures</p>
-        <h2>Layouts SignOps can actually render.</h2>
-        <p class="section-lead">Fictional people and companies. Table layout, inline styles, PNG images, and a legal notice.</p>
-      </div>
-      <div class="sig-grid">
-        <article class="sig-card"><header><div><h3>Harbor &amp; Pine</h3><p>Photo, logo, banner</p></div><span class="badge">Example</span></header>
-          <div class="pad"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;"><tr><td width="72" style="width:72px;padding:0 14px 0 0;vertical-align:top;"><img src="assets/signatures/photo-james.png" width="72" height="72" alt="Fictional portrait of James Okonkwo" style="display:block;border:0;"></td><td style="vertical-align:top;"><div style="font-size:16px;font-weight:bold;color:#1B4D3E;">James Okonkwo</div><div style="font-size:13px;">Account Director · Harbor &amp; Pine</div><div style="font-size:12px;padding-top:6px;">+1 555 019 4410 · harborpine.example</div><div style="padding-top:8px;"><img src="assets/signatures/logo-harbor.png" width="160" height="53" alt="" style="display:block;border:0;"></div></td></tr><tr><td colspan="2" style="padding-top:12px;"><img src="assets/signatures/banner-harbor.png" width="480" height="74" alt="" style="display:block;border:0;max-width:100%;height:auto;"></td></tr></table></div>
-        </article>
-        <article class="sig-card"><header><div><h3>Meridian Legal Group</h3><p>Disclaimer-first layout</p></div><span class="badge">Example</span></header>
-          <div class="pad"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;"><tr><td style="padding-bottom:10px;"><img src="assets/signatures/logo-meridian.png" width="160" height="53" alt="" style="display:block;border:0;"></td></tr><tr><td><div style="font-size:16px;font-weight:bold;color:#5C2430;">Priya Shah</div><div style="font-size:13px;">Counsel · Meridian Legal Group</div><div style="font-size:12px;padding-top:6px;">priya.shah@meridian.example · +1 555 017 9088</div><div style="padding-top:10px;font-size:11px;line-height:15px;color:#5C6662;">This email may contain confidential legal information. It is not a formal opinion unless it says so.</div></td></tr></table></div>
-        </article>
-      </div>
-      <p class="note"><a href="signatures.html">Open the full signature gallery</a></p>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="section-head"><p class="eyebrow">Product tour</p><h2>Real console screens, with example data.</h2></div>
-      <div class="tour">
-        <figure><div class="frame"><img src="assets/overview.1bb0d8e1ef.png" width="1280" height="800" alt="SignOps Overview console with live signature preview."></div><figcaption><strong>Overview.</strong> Live signature, coverage, directory status, and setup checklist.</figcaption></figure>
-        <figure><div class="frame"><img src="assets/designer.0155e7c779.png" width="1440" height="960" alt="SignOps visual signature designer."></div><figcaption><strong>Designer.</strong> Blocks, canvas, Outlook client previews, and a deliverability check.</figcaption></figure>
-      </div>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="section-head"><p class="eyebrow">Coverage, stated honestly</p><h2>Full signatures and legal notices travel differently.</h2>
-      <p class="section-lead">Hosted vendors often stamp the whole signature after send by routing mail through their cloud. SignOps does not. Full signatures go out through Gmail push, the Outlook add-in, or HTML export. The server-side path adds the legal notice on your own mail platform.</p></div>
-      <div class="priority-grid">
-        <article class="card"><h3>Outlook</h3><p>The add-in inserts the signature on compose and is off by default. Docs record live verification in Outlook on the web. Test other clients in your tenant.</p></article>
-        <article class="card"><h3>Gmail</h3><p>IT previews a per-user diff and confirms the update count before SignOps writes signatures.</p></article>
-        <article class="card"><h3>Phones and other clients</h3><p>The legal-notice rule can cover mail those clients send. It does not stamp the full designed signature on every device.</p></article>
-      </div>
-    </div></section>
-    <section class="section"><div class="container faq">
-      <div class="section-head"><p class="eyebrow">FAQ</p><h2>Straight answers before you install.</h2></div>
-      <details open><summary>Does SignOps replace Exclaimer feature-for-feature?</summary><p>No. SignOps covers central IT control, directory fill, design, rules, and self-hosted delivery. It does not claim Exclaimer’s hosted server-side stamping, published certifications, meeting branding, HRIS sync, or campaign analytics in the open core. See the <a href="compare.html">comparison</a>.</p></details>
-      <details><summary>Is there a hosted SignOps cloud?</summary><p>Not in the open-source repository. You run SignOps on Azure, AWS, Google Cloud, a VPS, or your own server.</p></details>
-      <details><summary>What does it cost?</summary><p>The open core is Apache 2.0 with no per-licensed-user fee. You pay for your own hosting. Pro has no public price on this site. See <a href="cost.html">Cost</a>.</p></details>
-    </div></section>
-    <section class="section"><div class="container"><div class="cta-band">
-      <h2>Evaluate it on the facts.</h2>
-      <p>Read the comparison, try the designer, or install the open-source app from GitHub.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="compare.html">Compare with Exclaimer</a><a class="btn btn-secondary" href="getting-started.html">Get started</a></div>
-    </div></div></section>
-    
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="chips"><span class="chip"><i></i>Microsoft 365</span><span class="chip"><i></i>Google Workspace</span><span class="chip"><i></i>Self-hosted</span></div>
+    <h1>Company signatures, <span class="mark">owned by IT</span>.</h1>
+    <p class="lead">SignOps is the open-source control plane IT runs on its own server. Design locked signatures, fill them from the directory, and roll them out without asking people to paste HTML.</p>
+    <div class="cta-row"><a class="btn btn-copper" href="https://github.com/darrenbell09/signops">Get it on GitHub</a><a class="btn btn-ghost" href="signatures.html">See signature gallery</a></div>
+    <p class="hero-note">Apache 2.0 · Read-only directory sync · No per-licensed-user fee</p>
+  </div>
+  <div class="stage">
+    <div class="float float-a">Directory sync<small>Read-only Microsoft 365 or Google</small></div>
+    <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>SignOps designer</span></div><img src="assets/designer.0155e7c779.png" width="1440" height="960" alt="SignOps visual signature designer"></div>
+    <div class="mailframe">
+      <header><span>New message</span><span>Outlook-safe HTML</span></header>
+      <div class="body">Thanks for the time today. I’ll send the forecast pack after standup.</div>
+      <div class="sig" data-slide><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
+      <tr>
+        <td width="64" style="width:64px;padding:0 12px 0 0;vertical-align:top;"><img class="photo" src="assets/signatures/photo-maya.png" width="64" height="64" alt="Fictional portrait of Maya Chen" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="vertical-align:top;border-left:3px solid #0F3D5C;padding-left:12px;">
+          <div style="font-size:16px;font-weight:bold;color:#0F3D5C;">Maya Chen</div>
+          <div style="font-size:13px;">VP, Product · Northline Analytics</div>
+          <div style="font-size:12px;padding-top:5px;">maya.chen@northline.example · +1 555 014 2201</div>
+          <div style="padding-top:8px;"><img src="assets/signatures/logo-northline.png" width="148" height="49" alt="" style="display:block;border:0;"></div>
+          <div style="padding-top:8px;"><img src="assets/signatures/icon-web.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"><img src="assets/signatures/icon-in.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"></div>
+        </td>
+      </tr>
+      <tr><td colspan='2' style='padding-top:12px;'><img src='assets/signatures/banner-northline.png' width='460' height='75' alt='' style='display:block;border:0;max-width:100%;height:auto;'></td></tr>
+    </table></div><div class="sig" data-slide hidden><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
+      <tr><td colspan="2" style="padding:0 0 10px;text-align:right;"><img src="assets/signatures/logo-harbor.png" width="148" height="49" alt="" style="display:inline-block;border:0;"></td></tr>
+      <tr>
+        <td width="78" style="width:78px;padding:0 12px 0 0;vertical-align:top;"><img class="photo" src="assets/signatures/photo-james.png" width="68" height="68" alt="Fictional portrait of James Okonkwo" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="vertical-align:top;">
+          <div style="font-size:16px;font-weight:bold;color:#1B4D3E;">James Okonkwo</div>
+          <div style="font-size:13px;">Account Director · Harbor & Pine</div>
+          <div style="font-size:12px;padding-top:6px;">james.okonkwo@harborpine.example<br>+1 555 019 4410</div>
+          <div style="padding-top:8px;"><img src="assets/signatures/icon-web.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"><img src="assets/signatures/icon-in.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"></div>
+        </td>
+      </tr>
+      <tr><td colspan='2' style='padding-top:10px;'><img src='assets/signatures/banner-harbor.png' width='460' height='75' alt='' style='display:block;border:0;max-width:100%;height:auto;'></td></tr>
+    </table></div><div class="sig" data-slide hidden><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
+      <tr>
+        <td width="64" style="width:64px;padding:0 12px 0 0;vertical-align:top;"><img class="photo" src="assets/signatures/photo-leila.png" width="64" height="64" alt="Fictional portrait of Leila Haddad" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="vertical-align:top;padding-right:12px;">
+          <div style="font-size:16px;font-weight:bold;color:#1C2A26;">Leila Haddad</div>
+          <div style="font-size:13px;">Finance Director</div>
+          <div style="font-size:12px;padding-top:4px;">Oak & River Capital</div>
+          <div style="font-size:12px;padding-top:6px;">leila.haddad@oakriver.example<br>+1 555 016 4402</div>
+          <div style="padding-top:8px;"><img src="assets/signatures/icon-web.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"><img src="assets/signatures/icon-in.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"></div>
+        </td>
+      </tr>
+      <tr><td colspan="2" style="padding-top:10px;border-top:1px solid #d9d3c7;"><img src="assets/signatures/logo-oak.png" width="148" height="49" alt="" style="display:block;border:0;margin-top:10px;"></td></tr>
+      <tr><td colspan='2' style='padding-top:12px;'><img src='assets/signatures/banner-oak.png' width='460' height='75' alt='' style='display:block;border:0;max-width:100%;height:auto;'></td></tr>
+    </table></div>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="notch"></div><div class="screen"><div class="sigpad"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;width:100%"><tr><td style="padding-bottom:8px"><img src="assets/signatures/photo-maya.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:50%"></td></tr><tr><td style="font-size:12px;font-weight:bold;color:#0F3D5C">Maya Chen</td></tr><tr><td style="font-size:10px;padding-top:2px">VP, Product</td></tr><tr><td style="font-size:10px;padding-top:4px">Northline Analytics</td></tr><tr><td style="padding-top:8px"><img src="assets/signatures/logo-northline.png" width="110" height="36" alt="" style="display:block;border:0;max-width:100%;height:auto"></td></tr><tr><td style="padding-top:8px"><img src="assets/signatures/banner-northline.png" width="140" height="28" alt="" style="display:block;border:0;max-width:100%;height:auto"></td></tr></table></div></div></div>
+    <div class="float float-b">Legal notice<small>Versioned, with a hidden dedup marker</small></div>
+  </div>
+</div></section>
+<section class="trust"><div class="wrap trust-row">
+  <div class="trust-item"><strong>Apache 2.0 open core</strong><span>IT can read the code and run it.</span></div>
+  <div class="trust-item"><strong>Microsoft 365 and Google</strong><span>Directory sync and delivery paths for both.</span></div>
+  <div class="trust-item"><strong>Self-hosted</strong><span>No SignOps-hosted mailbox cloud in the open core.</span></div>
+  <div class="trust-item"><strong>Public source</strong><span><a href="https://github.com/darrenbell09/signops">github.com/darrenbell09/signops</a></span></div>
+</div></section>
+<section class="section"><div class="wrap reveal">
+  <div class="head"><p class="kicker">What buyers ask for</p><h2>Central control, without a vendor cloud in the mail path.</h2><p class="section-lead">Review themes for Exclaimer, CodeTwo, and similar tools keep returning to branding, directory fill, and rollout. SignOps is built for those jobs, with the limits stated on this site.</p></div>
+  <div class="split">
+    <div class="product-stage"><div class="shot"><img src="assets/overview.1bb0d8e1ef.png" width="1280" height="800" alt="SignOps Overview console"></div></div>
+    <div>
+      <h3>One console for coverage, preview, and rollout.</h3>
+      <p class="section-lead">The Overview screen shows the live signature, licensed-user coverage, directory status, and the setup checklist. Example data is shown.</p>
+      <div class="cta-row"><a class="btn btn-dark" href="features.html">See the product visuals</a></div>
+    </div>
+  </div>
+</div></section>
+<section class="section dark" data-tabs><div class="wrap reveal">
+  <div class="head"><p class="kicker">Built for IT</p><h2>One locked design. Different jobs around it.</h2></div>
+  <div class="tabs">
+    <button class="on" type="button" data-tab="it">IT</button>
+    <button type="button" data-tab="brand">Brand</button>
+    <button type="button" data-tab="legal">Legal notice</button>
+    <button type="button" data-tab="rollout">Rollout</button>
+  </div>
+  <div class="tab-panel on" data-panel="it"><div><h3>IT keeps the keys</h3><ul><li>Admin and viewer roles in the open core</li><li>Microsoft or Google IT sign-in</li><li>Audit log of admin actions</li></ul></div><div class="shot"><img src="assets/signin.1ec88ea5d4.png" alt="SignOps sign-in"></div></div>
+  <div class="tab-panel" data-panel="brand"><div><h3>Brand stays locked</h3><ul><li>Visual designer, Classic, or Raw HTML</li><li>Multi-brand kits for domains or subsidiaries</li><li>Logos, photos, banners, and social icons</li></ul></div><div class="shot"><img src="assets/designer.0155e7c779.png" alt="SignOps designer"></div></div>
+  <div class="tab-panel" data-panel="legal"><div><h3>Legal text is versioned</h3><ul><li>IT publishes the notice</li><li>Hidden marker stops stacked replies</li><li>Server-side path covers the notice, not the full signature</li></ul></div><div class="ui"><div class="ui-bar"><i></i><i></i><i></i> Legal notices</div><div class="ui-body"><div class="row"><span>Version 4 · published</span><span class="pill">Active</span></div><div class="row"><span>Version 3</span><span>Retired</span></div><div class="row"><span>Dedup marker</span><span class="pill">On</span></div><div class="row"><span>Applies to</span><span>Server-side notice path</span></div></div></div></div>
+  <div class="tab-panel" data-panel="rollout"><div><h3>Delivery IT can review</h3><ul><li>Gmail push with preview and confirm</li><li>Outlook add-in on compose, off by default</li><li>HTML export for IT-led install</li></ul></div><div class="shot"><img src="assets/connect.dfcb38e014.png" alt="Directory connect"></div></div>
+</div></section>
+<section class="section tint"><div class="wrap reveal">
+  <div class="head"><p class="kicker">How it works</p><h2>Design once. Fill from the directory. Deliver from IT.</h2></div>
+  <div class="steps">
+    <article class="step"><b>1</b><h3>Connect people</h3><p>CSV, Microsoft 365, or Google Workspace. Sync is read-only.</p></article>
+    <article class="step"><b>2</b><h3>Design</h3><p>Locked templates with Outlook desktop, web, and mobile previews.</p></article>
+    <article class="step"><b>3</b><h3>Assign</h3><p>Group and OU rules choose the template.</p></article>
+    <article class="step"><b>4</b><h3>Roll out</h3><p>Gmail push, Outlook add-in, export, and optional legal-notice scripts.</p></article>
+  </div>
+</div></section>
+<section class="section"><div class="wrap reveal">
+  <div class="head"><p class="kicker">Signature gallery</p><h2>Fictional examples, rendered as email HTML.</h2><p class="section-lead">Photos, logos, banners, and icons. These are marketing examples, not customer signatures.</p></div>
+  <div class="gallery">
+    <article class="card" style="--brand:#0F3D5C"><header><div><h3>Northline Analytics</h3><p>Maya Chen · Product</p></div><span class="brand-dot" aria-hidden="true"></span></header><div class="client outlook"><div class="client-chrome"><div class="top">Outlook · New message</div><div class="sigpad"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
+      <tr>
+        <td width="64" style="width:64px;padding:0 12px 0 0;vertical-align:top;"><img class="photo" src="assets/signatures/photo-maya.png" width="64" height="64" alt="Fictional portrait of Maya Chen" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="vertical-align:top;border-left:3px solid #0F3D5C;padding-left:12px;">
+          <div style="font-size:16px;font-weight:bold;color:#0F3D5C;">Maya Chen</div>
+          <div style="font-size:13px;">VP, Product · Northline Analytics</div>
+          <div style="font-size:12px;padding-top:5px;">maya.chen@northline.example · +1 555 014 2201</div>
+          <div style="padding-top:8px;"><img src="assets/signatures/logo-northline.png" width="148" height="49" alt="" style="display:block;border:0;"></div>
+          <div style="padding-top:8px;"><img src="assets/signatures/icon-web.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"><img src="assets/signatures/icon-in.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"></div>
+        </td>
+      </tr>
+      <tr><td colspan='2' style='padding-top:12px;'><img src='assets/signatures/banner-northline.png' width='460' height='75' alt='' style='display:block;border:0;max-width:100%;height:auto;'></td></tr>
+    </table></div></div></div></article>
+    <article class="card" style="--brand:#1C2A26"><header><div><h3>Oak & River Capital</h3><p>Leila Haddad · Finance</p></div><span class="brand-dot" aria-hidden="true"></span></header><div class="client gmail"><div class="client-chrome"><div class="top">Gmail · Compose</div><div class="sigpad"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
+      <tr>
+        <td width="64" style="width:64px;padding:0 12px 0 0;vertical-align:top;"><img class="photo" src="assets/signatures/photo-leila.png" width="64" height="64" alt="Fictional portrait of Leila Haddad" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="vertical-align:top;padding-right:12px;">
+          <div style="font-size:16px;font-weight:bold;color:#1C2A26;">Leila Haddad</div>
+          <div style="font-size:13px;">Finance Director</div>
+          <div style="font-size:12px;padding-top:4px;">Oak & River Capital</div>
+          <div style="font-size:12px;padding-top:6px;">leila.haddad@oakriver.example<br>+1 555 016 4402</div>
+          <div style="padding-top:8px;"><img src="assets/signatures/icon-web.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"><img src="assets/signatures/icon-in.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"></div>
+        </td>
+      </tr>
+      <tr><td colspan="2" style="padding-top:10px;border-top:1px solid #d9d3c7;"><img src="assets/signatures/logo-oak.png" width="148" height="49" alt="" style="display:block;border:0;margin-top:10px;"></td></tr>
+      <tr><td colspan='2' style='padding-top:12px;'><img src='assets/signatures/banner-oak.png' width='460' height='75' alt='' style='display:block;border:0;max-width:100%;height:auto;'></td></tr>
+    </table></div></div></div></article>
+  </div>
+  <div class="cta-row"><a class="btn btn-copper" href="signatures.html">Open the filterable gallery</a></div>
+</div></section>
+<section class="section dark"><div class="wrap reveal">
+  <div class="head"><p class="kicker">Coverage</p><h2>Full signatures and legal notices travel differently.</h2><p class="section-lead">SignOps does not stamp the full signature by routing mail through a SignOps cloud. Full signatures use Gmail push, the Outlook add-in, or export. The server-side path adds the legal notice on your own mail platform.</p></div>
+  <div class="cover-grid">
+    <article class="cover-card"><div class="ui"><div class="ui-bar"><i></i><i></i><i></i> Gmail push</div><div class="ui-body"><div class="row"><span>Preview users</span><span>12</span></div><div class="row"><span>Will update</span><span class="pill">12</span></div><div class="row"><span>Confirm count</span><span class="pill warn">Required</span></div></div></div><p class="section-lead">Full signature for Google Workspace, after IT confirms.</p></article>
+    <article class="cover-card"><div class="ui"><div class="ui-bar"><i></i><i></i><i></i> Outlook add-in</div><div class="ui-body"><div class="compose"><div class="top">New message</div><div class="pad"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1B2420;">
+      <tr><td colspan="2" style="padding:0 0 10px;text-align:right;"><img src="assets/signatures/logo-harbor.png" width="148" height="49" alt="" style="display:inline-block;border:0;"></td></tr>
+      <tr>
+        <td width="78" style="width:78px;padding:0 12px 0 0;vertical-align:top;"><img class="photo" src="assets/signatures/photo-james.png" width="68" height="68" alt="Fictional portrait of James Okonkwo" style="display:block;border:0;border-radius:50%;"></td>
+        <td style="vertical-align:top;">
+          <div style="font-size:16px;font-weight:bold;color:#1B4D3E;">James Okonkwo</div>
+          <div style="font-size:13px;">Account Director · Harbor & Pine</div>
+          <div style="font-size:12px;padding-top:6px;">james.okonkwo@harborpine.example<br>+1 555 019 4410</div>
+          <div style="padding-top:8px;"><img src="assets/signatures/icon-web.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"><img src="assets/signatures/icon-in.png" width="22" height="22" alt="" style="border:0;display:inline-block;margin-right:4px;"></div>
+        </td>
+      </tr>
+      <tr><td colspan='2' style='padding-top:10px;'><img src='assets/signatures/banner-harbor.png' width='460' height='75' alt='' style='display:block;border:0;max-width:100%;height:auto;'></td></tr>
+    </table></div></div></div></div><p class="section-lead">Full signature on compose. Off by default. No Graph permission.</p></article>
+  </div>
+</div></section>
+<section class="cta"><div class="wrap"><div class="cta-card">
+  <div class="collage" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <h2>Compare it on the facts.</h2>
+  <p>The comparison page uses SignOps repository evidence and Exclaimer’s public pages.</p>
+  <div class="cta-row"><a class="btn btn-copper" href="compare.html">SignOps vs Exclaimer</a><a class="btn btn-light" href="getting-started.html">Get started</a></div>
+</div></div></section>
+
   </main>
   <footer class="footer">
-    <div class="container footer-grid">
+    <div class="wrap footer-grid">
       <div>
-        <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="22" height="22" alt=""><span>SignOps</span></a>
-        <p class="footer-copy">DEV preview. Open-source SignOps is Apache 2.0. Production stays on the current live site until a reviewed merge.</p>
+        <a class="brand" href="index.html"><img src="assets/logo-a.svg" width="24" height="24" alt=""><span>SignOps</span></a>
+        <p class="footer-copy">Open-source email signatures, owned by IT. DEV preview only.</p>
+        <p style="margin-top:14px;"><a class="btn btn-copper" href="https://github.com/darrenbell09/signops">Get it on GitHub</a></p>
       </div>
-      <div><h2>Product</h2><a href="features.html">Features</a><a href="signatures.html">Example signatures</a><a href="compare.html">SignOps vs Exclaimer</a></div>
-      <div><h2>Evaluate</h2><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security and hosting</a></div>
+      <div><h2>Product</h2><a href="features.html">Features</a><a href="signatures.html">Signature gallery</a><a href="compare.html">Compare</a></div>
+      <div><h2>Evaluate</h2><a href="cost.html">Cost</a><a href="getting-started.html">Get started</a><a href="security.html">Security</a></div>
       <div><h2>Run it</h2><a href="https://github.com/darrenbell09/signops">GitHub</a><a href="https://github.com/darrenbell09/signops/releases/latest">Latest release</a><a href="https://github.com/darrenbell09/signops/blob/main/docs/getting-started.md">Setup docs</a></div>
-      <div><h2>Try</h2><a href="https://signops-designer-demo.vercel.app">Live designer</a><a href="https://github.com/darrenbell09/signops/issues/new?template=pro_msp_waitlist.yml">Pro / MSP waitlist</a></div>
+      <div><h2>Honest notes</h2><a href="compare.html">What SignOps does not claim</a><a href="https://github.com/darrenbell09/signops/issues/new?template=pro_msp_waitlist.yml">Pro / MSP waitlist</a></div>
     </div>
-    <div class="container footer-copy">© SignOps · DEV branch preview · Live site: signops.darrenbell.net</div>
+    <div class="wrap footer-copy">© SignOps · Apache 2.0 open core · Microsoft 365 and Google Workspace · Live site remains at signops.darrenbell.net</div>
   </footer>
   <script src="js/site.js"></script>
 </body>
