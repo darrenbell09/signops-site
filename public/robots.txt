@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /
-
-Sitemap: https://signops.darrenbell.net/sitemap.xml
