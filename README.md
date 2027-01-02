@@ -5,26 +5,39 @@ Static marketing site for [SignOps](https://github.com/darrenbell09/signops), th
 **Live production site:** https://signops.darrenbell.net  
 **This branch:** DEV redesign preview. Do not merge until reviewed. Production deploys stay manual.
 
+## Stack
+
+- Vite + React + TypeScript
+- Tailwind CSS
+- shadcn/ui on Base UI
+- Static output in `dist/`
+
 ## Pages
 
-- `index.html` — homepage
-- `features.html` — product capabilities, with Pro labeled separately
-- `signatures.html` — fictional Outlook-safe signature examples
-- `compare.html` — SignOps vs Exclaimer, using public Exclaimer pages
-- `cost.html` — open-core cost; no invented Pro price
-- `getting-started.html` — Azure, AWS, Google Cloud, VPS
-- `security.html` — self-hosting and least privilege; no certification claims
-- `404.html`
+- `/` — homepage
+- `/features` — product capabilities, with Pro labeled separately
+- `/signatures` — fictional Outlook-safe signature examples
+- `/compare` — SignOps vs Exclaimer, using public Exclaimer pages
+- `/cost` — open-core cost; no invented Pro price
+- `/getting-started` — Azure, AWS, Google Cloud, VPS
+- `/security` — self-hosting and least privilege; no certification claims
 
-Also: `css/site.css`, `js/site.js`, `signatures/` standalone HTML, `assets/`, `fonts/`, `vercel.json`.
-
-No production build step. Signature examples use inline styles, so the DEV CSP allows `'unsafe-inline'` for styles only. DEV pages are `noindex`.
+`.html` aliases still resolve. DEV pages are `noindex`.
 
 ## Local preview
 
 ```bash
-python3 -m http.server 8080 --directory .
+npm install
+npm run dev
 ```
+
+## Build
+
+```bash
+npm run build
+```
+
+Vercel uses `npm run build` and publishes `dist/`. `vercel.json` sets that build command and output directory.
 
 ## Hosting
 
