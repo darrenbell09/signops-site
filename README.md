@@ -14,6 +14,7 @@ Static landing page for [SignOps](https://github.com/darrenbell09/signops), the 
 - `assets/` — Logo A, product screenshots (WebP + PNG), Open Graph card
 - `fonts/` — self-hosted Inter and JetBrains Mono (woff2) with OFL licenses
 - `vercel.json` — Vercel security and cache headers
+- `_headers` — legacy Cloudflare Pages headers (ignored by Vercel)
 - `robots.txt`, `sitemap.xml`
 
 No build step. No analytics or third-party scripts.
@@ -37,7 +38,7 @@ This is a plain static site with no build step:
 - Root directory and output directory: repository root (`.`), with `index.html` at the root
 - Environment variables: none required
 
-The security and caching headers are defined in `vercel.json`. If you rename the content-hashed stylesheet, update its cache rule in that file.
+The security and caching headers are defined in `vercel.json`. The legacy `_headers` file is retained for compatibility with Cloudflare Pages, but Vercel ignores it; edit `vercel.json` to change the live site's headers. If you rename the content-hashed stylesheet, update its cache rule in that file.
 
 ### Redeploying
 
