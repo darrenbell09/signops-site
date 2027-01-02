@@ -115,18 +115,18 @@ export function SignatureView({ sig, compact = false, eager = false }: { sig: Si
       ) : block ? (
         <div className="flex h-[140px] overflow-hidden rounded-[14px] sm:h-[148px]" style={{ background: brand.color }}>
           {photo}
-          <div className="flex flex-col justify-center px-3 sm:px-6">
+          <div className="flex min-w-0 flex-1 flex-col justify-center px-3 sm:px-6">
             {identity}
-            <span className="mt-2.5 mb-3 h-[3px] w-8 rounded-full" style={{ background: brand.accent }} />
+            <span className="mt-2.5 mb-3 block h-[3px] w-full rounded-full" style={{ background: brand.accent }} />
             <Contacts sig={sig} onDark />
           </div>
         </div>
       ) : tall ? (
         <div className="flex items-center gap-4 sm:gap-6">
           {photo}
-          <div>
+          <div className="min-w-0 flex-1">
             {identity}
-            <span className="mt-2.5 mb-3 block h-[3px] w-8 rounded-full" style={{ background: brand.accent }} />
+            <span className="mt-2.5 mb-3 block h-[3px] w-full rounded-full" style={{ background: brand.accent }} />
             <Contacts sig={sig} />
           </div>
         </div>

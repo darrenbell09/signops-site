@@ -216,6 +216,10 @@
   .build[data-phase="play"] .build-step {
     animation: build-step 0.35s var(--at) ease-out both;
   }
+  .build[data-phase="play"] .build-rule {
+    transform-origin: left center;
+    animation: build-rule 0.55s var(--at) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
 
 @keyframes build-slot {
@@ -247,4 +251,8 @@
 @keyframes build-step {
   0% { color: #565a63; }
   100% { color: #0c3f4a; }
+}
+@keyframes build-rule {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
 }

@@ -58,8 +58,8 @@ function FinishedSignature() {
           <Slot time={AT.name} tilt="1.5deg">
             <p className="font-heading text-[25px] leading-none font-semibold @md:text-[31px]" style={{ color: INK }}>Julia Tan</p>
             <p className="mt-1.5 text-[12.5px] leading-tight text-[#4A5A5E] @md:text-[14px]">Head of Partnerships</p>
-            <span className="mt-3 block h-[3px] w-9 rounded-full" style={{ background: AMBER }} />
           </Slot>
+          <span className="build-rule mt-3 block h-[3px] w-full rounded-full" style={{ ...at(AT.name + 0.45), background: AMBER }} aria-hidden="true" />
           <ul className="mt-3 grid gap-y-1.5 @md:mt-4 @md:gap-y-2">
             {CONTACTS.map(([Icon, text], index) => (
               <li key={text}>
