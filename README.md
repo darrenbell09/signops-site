@@ -1,51 +1,66 @@
 # SignOps site
 
-Static landing page for [SignOps](https://github.com/darrenbell09/signops), the open-source email signature app for IT.
+Static marketing site for [SignOps](https://github.com/darrenbell09/signops), company-wide email signatures. The site is written for company owners and leaders, in plain business language.
 
-**Live:** https://signops.darrenbell.net  
-**Host:** Vercel (project `signops-site`, team `darren-bell`)  
-**Output directory:** repository root (not `dist/`)
+**Live production site:** https://signops.darrenbell.net  
+**This branch:** DEV redesign preview. Do not merge until reviewed. Production deploys stay manual.
 
-## Contents
+## Stack
 
-- `index.html` — landing page
-- `404.html` — not-found page
-- `styles.<hash>.css` — layout and tokens (content-hashed)
-- `assets/` — Logo A, product screenshots (WebP + PNG), Open Graph card
-- `fonts/` — self-hosted Inter and JetBrains Mono (woff2) with OFL licenses
-- `vercel.json` — Vercel security and cache headers
-- `_headers` — legacy Cloudflare Pages headers (ignored by Vercel)
-- `robots.txt`, `sitemap.xml`
+- Vite + React + TypeScript
+- Tailwind CSS
+- shadcn/ui on Base UI
+- Static output in `dist/`
 
-No build step. No analytics or third-party scripts.
+## Pages
+
+- `/`: homepage
+- `/features`: what SignOps does, with planned Pro features labeled
+- `/signatures`: gallery of fictional example signatures
+- `/compare`: SignOps and Exclaimer, using Exclaimer's public pages
+- `/cost`: no per-person fee, and what the customer still pays for
+- `/getting-started`: who does what, with links to the setup guides
+- `/security`: privacy and control, with no certification claims
+
+Signatures, banners and product views are drawn in code (`src/components/signature.tsx`, `src/components/visuals.tsx`). Portraits and banner photos are free stock photos, and each is used once. Example company logos are recolored placeholders. Sources and licenses: [CREDITS.md](CREDITS.md).
+
+Old `.html` addresses redirect to the clean ones. Unknown addresses return a real 404.
 
 ## Local preview
 
 ```bash
-python3 -m http.server 8080 --directory .
+npm install
+npm run dev
 ```
 
-Open http://127.0.0.1:8080/
+## Build
 
-## Hosting and deployment
+```bash
+npm run build
+```
 
-The site is hosted on Vercel in the `signops-site` project of the `darren-bell` team and is live at https://signops.darrenbell.net. It is also available at https://signops-site.vercel.app.
+Vercel uses `npm run build` and publishes `dist/`. The build makes the browser files, then renders every page to complete HTML (`scripts/prerender.mjs`), so search engines and AI tools can read the site without running JavaScript. It also writes `robots.txt` and `sitemap.xml`.
 
-This is a plain static site with no build step:
+## Search engines
 
-- Framework preset: Other (`null`)
-- Build command: none
-- Root directory and output directory: repository root (`.`), with `index.html` at the root
-- Environment variables: none required
+Titles, descriptions, structured data and the public address (`SITE_URL`) all live in `src/data/site.ts`. Questions and answers live in `src/data/faqs.ts` and feed both the page and its structured data.
 
-The security and caching headers are defined in `vercel.json`. The legacy `_headers` file is retained for compatibility with Cloudflare Pages, but Vercel ignores it; edit `vercel.json` to change the live site's headers. If you rename the content-hashed stylesheet, update its cache rule in that file.
+**Every build is hidden from search engines unless you say otherwise.** Two separate controls do this:
 
-### Redeploying
+1. Each page carries a `noindex` tag, and the draft banner shows, unless the build has `VITE_SITE_LIVE=true`.
+2. `vercel.json` sends `X-Robots-Tag: noindex` on every address except `signops.darrenbell.net`.
 
-Deployments are manual uploads; merging into GitHub does not deploy the site automatically. To publish an update from `main` using the Vercel connector:
+To open production to search engines:
 
-1. Upload each site file as base64 with `upload_file` to the `darren-bell` team, supplying its SHA1 and size. Include `index.html`, `404.html`, `vercel.json`, the stylesheet, `assets/`, `fonts/`, `robots.txt`, and `sitemap.xml`.
-2. Create a deployment with `create_deployment` for the existing `signops-site` project, with target `production`. Keep the framework unset (static), leave the build command empty, and set the output directory to `.`. Include the full file list, with each relative path, SHA1, and size.
-3. Wait until the deployment is ready, then check https://signops.darrenbell.net, an image or the stylesheet, and an unknown path (which should return the custom 404 page).
+1. In the production Vercel project only, set `VITE_SITE_LIVE=true` for the Production environment.
+2. Deploy to `signops.darrenbell.net`.
+3. Check that the page source says `index,follow` and that no `X-Robots-Tag` header is sent.
+4. Submit `https://signops.darrenbell.net/sitemap.xml` in Google Search Console.
 
-To roll back, promote a previous production deployment in the Vercel dashboard.
+If the public address changes, update `SITE_URL` and the host in `vercel.json`.
+
+Share images are in `public/assets/og/`. To remake them, serve the built site, then run `npm install --no-save playwright` and `node scripts/share-images.mjs http://localhost:4173`. Files under `/assets` are cached for a year, so give changed images a new name.
+
+## Hosting
+
+Production remains a manual Vercel upload from `main`. Do not deploy this DEV preview to production without review.
