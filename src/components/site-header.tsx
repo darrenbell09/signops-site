@@ -1,160 +1,125 @@
-import { useState } from "react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import { Link, NavLink } from "react-router-dom"
-import { MenuIcon, SearchIcon, XIcon } from "lucide-react"
+import { ChevronDownIcon, MenuIcon, SearchIcon } from "lucide-react"
+import { BrandLogo } from "@/components/signature"
 import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer"
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu"
-import { CommandMenu, useCommandMenu } from "@/components/command-menu"
+import { PLAN_LINKS, PRODUCT_LINKS } from "@/data/nav"
+import { BRANDS } from "@/data/signatures"
+import { IS_LIVE, SITE_URL } from "@/data/site"
 import { cn } from "cn"
 
-const productLinks = [
-  { to: "/features", label: "Features", blurb: "Designer, directory sync, rules, and delivery." },
-  { to: "/signatures", label: "Signature gallery", blurb: "Fictional Outlook-safe examples." },
-  { to: "/compare", label: "SignOps vs Exclaimer", blurb: "Repository facts beside public Exclaimer pages." },
-]
+// Both are loaded the first time someone opens them, to keep every page light.
+const CommandMenu = lazy(() => import("@/components/command-menu"))
+const MobileMenu = lazy(() => import("@/components/mobile-menu"))
 
-const evaluateLinks = [
-  { to: "/cost", label: "Cost", blurb: "Open core has no per-user license fee." },
-  { to: "/getting-started", label: "Get started", blurb: "Azure, AWS, Google Cloud, and VPS." },
-  { to: "/security", label: "Security and hosting", blurb: "Self-hosting and least privilege." },
-]
+const TABS = [["/features", "Features"], ["/signatures", "Signatures"], ["/compare", "Compare"], ["/cost", "Cost"]] as const
+
+function MegaMenu() {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setOpen(false)
+      trigger.current?.focus()
+    }
+    document.addEventListener("pointerdown", onPointer)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("pointerdown", onPointer)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [open])
+
+  return (
+    <div ref={root} className="relative" onBlur={(event) => { if (event.relatedTarget && !root.current?.contains(event.relatedTarget)) setOpen(false) }}>
+      <button ref={trigger} type="button" aria-expanded={open} aria-controls="explore-menu" onClick={() => setOpen(!open)} className="flex items-center gap-1 rounded-full px-3 py-2 text-sm text-ink hover:bg-mist">
+        Explore
+        <ChevronDownIcon className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
+      </button>
+      <div id="explore-menu" hidden={!open} className="absolute top-12 left-0 w-[740px] rounded-[24px] border border-border bg-white p-4 shadow-[0_24px_60px_-20px_rgba(23,25,28,0.3)]">
+        <div className="grid grid-cols-[1fr_1fr_200px] gap-4">
+          {([["Product", PRODUCT_LINKS], ["Plan", PLAN_LINKS]] as const).map(([heading, links]) => (
+            <div key={heading}>
+              <p className="px-3 pb-2 text-xs text-slate">{heading}</p>
+              {links.map((item) => (
+                <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="block rounded-2xl px-3 py-2.5 text-sm hover:bg-mist">
+                  <span className="block font-medium text-ink">{item.label}</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-slate">{item.blurb}</span>
+                </Link>
+              ))}
+            </div>
+          ))}
+          <Link to="/signatures" onClick={() => setOpen(false)} className="rounded-[20px] bg-peach p-4 text-sienna">
+            <span className="mb-4 block rounded-xl bg-white p-3"><BrandLogo brand={BRANDS.brightHarbor} size={28} /></span>
+            <strong className="block text-sm">Find your style</strong>
+            <span className="mt-1 block text-xs leading-5">See signatures made for businesses like yours.</span>
+            <span className="mt-3 block text-xs underline">Browse the gallery</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export function SiteHeader() {
-  const { open, setOpen } = useCommandMenu()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [search, setSearch] = useState(false)
+  const [searchUsed, setSearchUsed] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const [menuUsed, setMenuUsed] = useState(false)
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault()
+        setSearchUsed(true)
+        setSearch((value) => !value)
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
 
   return (
     <>
-      <div className="border-b border-border bg-fog">
-        <div className="wrap flex flex-wrap items-center justify-between gap-2 py-2 text-xs text-slate">
-          <span>DEV preview — not the live SignOps site. Claims stay limited to repository evidence.</span>
-          <a href="https://signops.darrenbell.net/" className="underline-offset-2 hover:underline">
-            View live site
-          </a>
+      {IS_LIVE ? null : (
+        <div className="border-b border-border bg-fog">
+          <div className="wrap flex flex-wrap items-center justify-between gap-2 py-2 text-xs text-slate">
+            <span>Draft preview. This is not the live SignOps website.</span>
+            <a href={SITE_URL} className="underline underline-offset-2">View live site</a>
+          </div>
         </div>
-      </div>
+      )}
       <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur">
         <div className="wrap flex h-16 items-center justify-between gap-3">
           <Link to="/" className="flex items-center gap-2 text-ink">
             <img src="/assets/logo-a.svg" width={28} height={28} alt="" />
             <span className="font-medium">SignOps</span>
           </Link>
-
-          <div className="hidden items-center gap-1 lg:flex">
-            <NavigationMenu>
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger>Product</NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <div className="grid w-[min(720px,calc(100vw-2rem))] gap-4 p-3 md:grid-cols-[1fr_1fr_220px]">
-                      <div>
-                        <p className="px-2 pb-2 text-xs text-slate">Product</p>
-                        {productLinks.map((item) => (
-                          <NavigationMenuLink key={item.to} render={<Link to={item.to} />} className="block">
-                            <span className="block font-medium text-ink">{item.label}</span>
-                            <span className="block text-xs text-slate">{item.blurb}</span>
-                          </NavigationMenuLink>
-                        ))}
-                      </div>
-                      <div>
-                        <p className="px-2 pb-2 text-xs text-slate">Evaluate</p>
-                        {evaluateLinks.map((item) => (
-                          <NavigationMenuLink key={item.to} render={<Link to={item.to} />} className="block">
-                            <span className="block font-medium text-ink">{item.label}</span>
-                            <span className="block text-xs text-slate">{item.blurb}</span>
-                          </NavigationMenuLink>
-                        ))}
-                      </div>
-                      <div className="rounded-[20px] bg-peach p-3 text-sienna">
-                        <img src="/assets/designer-hero.webp" alt="" className="mb-2 h-20 w-full rounded-xl object-cover object-left-top" />
-                        <strong className="block text-sm">Try the designer</strong>
-                        <p className="mt-1 text-xs">Open the Outlook-safe designer in your browser.</p>
-                        <a href="https://signops-designer-demo.vercel.app" className="mt-2 inline-block text-xs underline">
-                          Open designer
-                        </a>
-                      </div>
-                    </div>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-            <NavLink to="/features" className="rounded-full px-3 py-2 text-sm text-ink hover:bg-mist">
-              Features
-            </NavLink>
-            <NavLink to="/signatures" className="rounded-full px-3 py-2 text-sm text-ink hover:bg-mist">
-              Signatures
-            </NavLink>
-            <NavLink to="/compare" className="rounded-full px-3 py-2 text-sm text-ink hover:bg-mist">
-              Compare
-            </NavLink>
-            <NavLink to="/getting-started" className="rounded-full px-3 py-2 text-sm text-ink hover:bg-mist">
-              Get started
-            </NavLink>
-          </div>
-
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            <MegaMenu />
+            {TABS.map(([to, label]) => <NavLink key={to} to={to} className={({ isActive }) => cn("rounded-full px-3 py-2 text-sm text-ink hover:bg-mist", isActive && "bg-mist")}>{label}</NavLink>)}
+          </nav>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="inline-flex" onClick={() => setOpen(true)} aria-label="Search pages">
-              <SearchIcon />
-              <span className="hidden sm:inline">Search</span>
-              <kbd className="ml-1 hidden rounded border border-border px-1 text-[10px] text-slate md:inline">⌘K</kbd>
+            <Button variant="outline" size="sm" onClick={() => { setSearchUsed(true); setSearch(true) }}>
+              <SearchIcon aria-hidden="true" />
+              Search
             </Button>
-            <a href="https://github.com/darrenbell09/signops" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden md:inline-flex")}>
-              GitHub
-            </a>
-            <a href="https://signops-designer-demo.vercel.app" className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}>
-              Try the designer
-            </a>
-            <Drawer open={menuOpen} onOpenChange={setMenuOpen} swipeDirection="right">
-              <DrawerTrigger render={<Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu" />}>
-                <MenuIcon />
-              </DrawerTrigger>
-              <DrawerContent className="w-[min(100%,22rem)]">
-                <DrawerHeader className="relative pr-12">
-                  <DrawerTitle>Menu</DrawerTitle>
-                  <DrawerDescription>SignOps DEV pages</DrawerDescription>
-                  <DrawerClose
-                    render={<Button variant="outline" size="icon" className="absolute top-3 right-3" aria-label="Close menu" />}
-                  >
-                    <XIcon />
-                  </DrawerClose>
-                </DrawerHeader>
-                <nav className="flex flex-col gap-1 overflow-y-auto p-4" aria-label="Mobile">
-                  {[...productLinks, ...evaluateLinks].map((item) => (
-                    <DrawerClose
-                      key={item.to}
-                      render={<Link to={item.to} className="rounded-xl px-3 py-3 text-base text-ink hover:bg-mist" />}
-                    >
-                      {item.label}
-                    </DrawerClose>
-                  ))}
-                  <a href="https://github.com/darrenbell09/signops" className="rounded-xl px-3 py-3 text-base text-ink hover:bg-mist">
-                    GitHub
-                  </a>
-                  <a href="https://signops-designer-demo.vercel.app" className={cn(buttonVariants(), "mt-2")}>
-                    Try the designer
-                  </a>
-                </nav>
-              </DrawerContent>
-            </Drawer>
+            <Link to="/getting-started" className={cn(buttonVariants({ size: "sm" }), "hidden sm:inline-flex")}>Get started</Link>
+            <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu" onClick={() => { setMenuUsed(true); setMenu(true) }}><MenuIcon /></Button>
           </div>
         </div>
       </header>
-      <CommandMenu open={open} onOpenChange={setOpen} />
+      <Suspense fallback={null}>
+        {searchUsed ? <CommandMenu open={search} onOpenChange={setSearch} /> : null}
+        {menuUsed ? <MobileMenu open={menu} onOpenChange={setMenu} /> : null}
+      </Suspense>
     </>
   )
 }

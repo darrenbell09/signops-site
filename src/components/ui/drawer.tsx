@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Drawer as DrawerPrimitive } from "@animate-ui/react/primitives/base-ui/drawer"
+import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { cn } from "cn"
 
 type DrawerContextProps = {

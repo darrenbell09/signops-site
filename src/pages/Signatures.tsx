@@ -1,106 +1,66 @@
 import { useMemo, useState } from "react"
-import { Link } from "react-router-dom"
-import { buttonVariants } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { CtaBand, PageHero } from "@/components/page-hero"
-import { ClientFrame } from "@/components/signature-card"
+import { CtaBand, CtaLink, PageHero } from "@/components/page-hero"
+import { EmailFrame, PhoneFrame, SignatureView } from "@/components/signature"
+import { GalleryHeroVisual } from "@/components/visuals"
 import { FILTERS, SIGNATURES } from "@/data/signatures"
 import { cn } from "cn"
 
-type Client = "outlook" | "gmail" | "mobile"
+const VIEWS = ["Outlook", "Gmail", "Phone"] as const
+const chip = (on: boolean) => cn("rounded-full border px-4 py-2 text-sm transition-colors", on ? "border-ink bg-ink text-white" : "border-border bg-white text-ink hover:bg-mist")
 
 export function SignaturesPage() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all")
-  const [client, setClient] = useState<Client>("outlook")
-  const items = useMemo(
-    () => SIGNATURES.filter((item) => filter === "all" || item.tag === filter),
-    [filter],
-  )
+  const [view, setView] = useState<(typeof VIEWS)[number]>("Outlook")
+  const items = useMemo(() => SIGNATURES.filter((item) => filter === "all" || item.tag === filter), [filter])
 
   return (
     <>
       <PageHero
-        kicker="Signature gallery"
-        title="Nine layouts, shown in the client people use."
-        lead="Filter by industry and switch Outlook, Gmail, or mobile frames. People and companies are fictional. Each example includes a photo, name, title, logo, contact details, social icons, and a static campaign banner."
-        actions={
-          <>
-            <a href="https://signops-designer-demo.vercel.app" className={cn(buttonVariants())}>Try the designer</a>
-            <Link to="/features" className={cn(buttonVariants({ variant: "outline" }))}>See features</Link>
-          </>
-        }
-        visual={<ClientFrame sig={SIGNATURES[0]} client="outlook" />}
+        kicker="Company email signature examples"
+        title="Signatures your people will be proud to send."
+        lead="Find a style that suits your business. Every example can carry your logo, your colors, your people and whatever you’d like customers to do next."
+        actions={<><CtaLink to="/getting-started">Get started</CtaLink><CtaLink to="/features" variant="outline">See how it works</CtaLink></>}
+        visual={<GalleryHeroVisual />}
       />
-
-      <section className="py-12">
+      <section className="py-12 lg:py-16">
         <div className="wrap">
-          <div className="rounded-[24px] bg-peach px-5 py-4 text-sienna">
-            Static banners are an open-core designer block. Scheduled or rotating campaigns are private Pro alpha, not a public-core feature.
+          <h2 className="mb-6 text-3xl text-ink sm:text-4xl">Find one for your industry.</h2>
+          <div className="flex flex-wrap gap-2" role="toolbar" aria-label="Choose an industry">
+            {FILTERS.map((item) => <button key={item.id} type="button" className={chip(filter === item.id)} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>{item.label}</button>)}
           </div>
-          <div className="mt-6 flex flex-wrap gap-2" role="toolbar" aria-label="Filter signatures">
-            {FILTERS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm",
-                  filter === item.id ? "border-ink bg-ink text-white" : "border-border bg-white text-ink",
-                )}
-                aria-pressed={filter === item.id}
-                onClick={() => setFilter(item.id)}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="mt-5 flex flex-wrap items-center gap-2" role="toolbar" aria-label="Choose where the email is shown">
+            <span className="mr-1 text-sm text-slate">See it in</span>
+            {VIEWS.map((item) => <button key={item} type="button" className={chip(view === item)} aria-pressed={view === item} onClick={() => setView(item)}>{item}</button>)}
           </div>
-          <div className="mt-4 flex flex-wrap gap-2" role="toolbar" aria-label="Mail client frame">
-            {(["outlook", "gmail", "mobile"] as const).map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm capitalize",
-                  client === item ? "border-ink bg-ink text-white" : "border-border bg-white text-ink",
-                )}
-                aria-pressed={client === item}
-                onClick={() => setClient(item)}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-          <p className="mt-4 text-sm text-slate">{items.length} fictional example{items.length === 1 ? "" : "s"}</p>
-          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className={cn("mt-10 grid gap-x-8 gap-y-12 *:min-w-0", view === "Phone" ? "sm:grid-cols-2 lg:grid-cols-3" : "lg:grid-cols-2")}>
             {items.map((sig) => (
-              <Card key={sig.id}>
-                <CardHeader>
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <CardTitle className="font-heading text-2xl">{sig.company}</CardTitle>
-                      <p className="text-sm text-slate">{sig.person} · {sig.department}</p>
-                    </div>
-                    <Badge variant="secondary">Static banner</Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <ClientFrame sig={sig} client={client} />
-                </CardContent>
-                <CardFooter className="text-sm text-slate">Fictional example in table-based HTML.</CardFooter>
-              </Card>
+              <article key={sig.id}>
+                <div className={cn("rounded-[28px] p-4 sm:p-7", view === "Phone" && "flex justify-center")} style={{ background: `color-mix(in srgb, ${sig.brand.accent} 42%, white)` }}>
+                  {view === "Phone" ? (
+                    <PhoneFrame subject="Thank you" body="It was great speaking with you today." className="w-full max-w-[290px]"><SignatureView sig={sig} compact /></PhoneFrame>
+                  ) : (
+                    <EmailFrame app={view} to="A valued customer" subject="Thank you" body={<p>It was great speaking with you today. I’ll follow up this week.</p>}><SignatureView sig={sig} /></EmailFrame>
+                  )}
+                </div>
+                <h3 className="mt-4 text-2xl text-ink">{sig.brand.name} {sig.brand.line}</h3>
+                <p className="mt-1 text-slate">{sig.note}</p>
+              </article>
             ))}
+            {items.length % 2 && view !== "Phone" ? (
+              <div className="flex min-h-[320px] flex-col items-center justify-center rounded-[28px] bg-peach p-8 text-center text-sienna">
+                <h3 className="text-3xl">Yours goes here.</h3>
+                <p className="mt-3 mb-6 max-w-xs leading-7">Your logo, your people and the message you want customers to see.</p>
+                <CtaLink to="/getting-started" variant="warm">Create your company’s look</CtaLink>
+              </div>
+            ) : null}
           </div>
+          <p className="mt-10 text-sm text-slate">The people and companies shown are fictional. Banners are updated when you choose. Scheduled and rotating banners are planned for Pro.</p>
         </div>
       </section>
-
       <CtaBand
-        title="Design a locked template in the browser."
-        lead="The public designer demo uses sample Bright Harbor data."
-        actions={
-          <a href="https://signops-designer-demo.vercel.app" className={cn(buttonVariants(), "bg-sienna text-white hover:bg-sienna/90")}>
-            Open the designer
-          </a>
-        }
+        title="Found a style you like?"
+        lead="Bring your logo, your colors and one thing worth promoting. That’s enough to begin."
+        actions={<><CtaLink to="/getting-started" variant="warm">Get started</CtaLink><CtaLink to="/cost" variant="warm-outline">See what it costs</CtaLink></>}
       />
     </>
   )

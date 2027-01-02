@@ -1,15 +1,14 @@
-export const PAGES = [
-  { href: "/", label: "Home", group: "Product" },
-  { href: "/features", label: "Features", group: "Product" },
-  { href: "/signatures", label: "Signature gallery", group: "Product" },
-  { href: "/compare", label: "SignOps vs Exclaimer", group: "Product" },
-  { href: "/cost", label: "Cost", group: "Evaluate" },
-  { href: "/getting-started", label: "Get started", group: "Evaluate" },
-  { href: "/security", label: "Security and hosting", group: "Evaluate" },
-] as const
+export const GUIDE_URL = "https://github.com/darrenbell09/signops/blob/main/docs/getting-started.md"
+export const WAITLIST_URL = "https://github.com/darrenbell09/signops/issues/new?template=pro_msp_waitlist.yml"
 
-export const EXTERNAL = [
-  { href: "https://github.com/darrenbell09/signops", label: "SignOps on GitHub" },
-  { href: "https://signops-designer-demo.vercel.app", label: "Open the designer demo" },
-  { href: "https://github.com/darrenbell09/signops/blob/main/docs/getting-started.md", label: "Setup docs" },
-] as const
+export const PRODUCT_LINKS = [
+  { to: "/features", label: "Features", blurb: "One design, the right details, every team." },
+  { to: "/signatures", label: "Signature gallery", blurb: "Nine finished styles to borrow from." },
+  { to: "/compare", label: "SignOps and Exclaimer", blurb: "An honest look at which one suits you." },
+]
+
+export const PLAN_LINKS = [
+  { to: "/cost", label: "Cost", blurb: "Free for one company, with no per-person fee." },
+  { to: "/getting-started", label: "Get started", blurb: "What you’ll do, and what to hand over." },
+  { to: "/security", label: "Privacy and control", blurb: "Your email stays between you and your customers." },
+]

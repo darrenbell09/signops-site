@@ -1,153 +1,72 @@
-import { Link } from "react-router-dom"
-import { buttonVariants } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { CtaBand, PageHero } from "@/components/page-hero"
-import { ClientFrame } from "@/components/signature-card"
-import { SIGNATURES } from "@/data/signatures"
-import { cn } from "cn"
+import { CtaBand, CtaLink, FeatureRow, PageHero } from "@/components/page-hero"
+import { ApprovalVisual, BrandControlVisual, DesignerVisual, DetailsVisual, LegalVersions, MultiBrandVisual, OutlookVisual, TeamsVisual } from "@/components/visuals"
+import { WAITLIST_URL } from "@/data/nav"
 
 export function FeaturesPage() {
   return (
     <>
       <PageHero
-        kicker="Features"
-        title="The console IT uses to lock every signature."
-        lead="Design the template, sync people, assign by group or OU, then deliver through Gmail push, the Outlook add-in, or export."
-        actions={
-          <>
-            <a href="https://signops-designer-demo.vercel.app" className={cn(buttonVariants())}>Try the designer</a>
-            <Link to="/signatures" className={cn(buttonVariants({ variant: "outline" }))}>See signatures</Link>
-          </>
-        }
-        visual={<img src="/assets/designer-hero.webp" alt="SignOps visual signature designer" className="w-full rounded-[24px] border border-border" />}
+        kicker="Email signature software for Microsoft 365 and Google Workspace"
+        title="Everything you need to look like one company."
+        lead="Design a signature you’re proud of, give it to everyone, and keep it right as your business changes."
+        actions={<><CtaLink to="/getting-started">Get started</CtaLink><CtaLink to="/signatures" variant="outline">See examples</CtaLink></>}
+        visual={<DesignerVisual />}
       />
-
-      <section className="py-16">
-        <div className="wrap space-y-16">
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <div>
-              <p className="text-sm text-slate">Designer</p>
-              <h2 className="mt-2 text-3xl text-ink">Locked visual design, with client previews.</h2>
-              <p className="mt-3 leading-7 text-slate">IT designs from blocks, then previews Outlook desktop, web, and mobile, in light and dark. A deliverability check is advisory.</p>
-            </div>
-            <img src="/assets/designer-hero.webp" alt="SignOps designer" className="w-full rounded-[24px] border border-border" />
-          </div>
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <img src="/assets/connect.dfcb38e014.png" alt="Directory connect" className="order-2 w-full rounded-[24px] border border-border lg:order-1" />
-            <div className="order-1 lg:order-2">
-              <p className="text-sm text-slate">Directory sync</p>
-              <h2 className="mt-2 text-3xl text-ink">Read-only pull of people, groups, and OUs.</h2>
-              <p className="mt-3 leading-7 text-slate">Microsoft 365 and Google Workspace sync never writes to the directory. CSV import is also available.</p>
-            </div>
-          </div>
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <div>
-              <p className="text-sm text-slate">Assignment rules</p>
-              <h2 className="mt-2 text-3xl text-ink">Groups and OUs choose the template.</h2>
-              <p className="mt-3 leading-7 text-slate">Precedence is override, pin, group, OU, then org default. Sync records drift for IT to review.</p>
-            </div>
-            <Card>
-              <CardHeader><CardTitle>Assignment rules</CardTitle></CardHeader>
-              <CardContent className="space-y-3 text-sm">
-                {[
-                  ["1", "Override · Maya Chen", "Wins over every other rule"],
-                  ["2", "Group · Sales", "Directory group match"],
-                  ["3", "OU · Field", "Organizational unit match"],
-                  ["4", "Org default", "Used when nothing else matches"],
-                ].map(([n, title, copy]) => (
-                  <div key={n} className="flex items-start gap-3 rounded-2xl bg-mist px-3 py-3">
-                    <span className="text-slate">{n}</span>
-                    <div>
-                      <strong className="block text-ink">{title}</strong>
-                      <span className="text-slate">{copy}</span>
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          </div>
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Card>
-                <CardHeader><CardTitle>Northline kit</CardTitle></CardHeader>
-                <CardContent className="text-slate">Maya Chen · VP, Product</CardContent>
-              </Card>
-              <Card>
-                <CardHeader><CardTitle>Harbor kit</CardTitle></CardHeader>
-                <CardContent className="text-slate">James Okonkwo · Account Director</CardContent>
-              </Card>
-            </div>
-            <div>
-              <p className="text-sm text-slate">Brand kits</p>
-              <h2 className="mt-2 text-3xl text-ink">Subsidiaries and domains in one tenant.</h2>
-              <p className="mt-3 leading-7 text-slate">Fallback order: employee kit, exact sender domain, template kit, then organization brand.</p>
-            </div>
-          </div>
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <div>
-              <p className="text-sm text-slate">Legal notices</p>
-              <h2 className="mt-2 text-3xl text-ink">Versioned text, with a hidden marker.</h2>
-              <p className="mt-3 leading-7 text-slate">IT publishes the notice. The marker stops the server-side notice from stacking on replies.</p>
-            </div>
-            <Card>
-              <CardHeader><CardTitle>Legal notice versions</CardTitle></CardHeader>
-              <CardContent className="space-y-2 text-sm text-slate">
-                <div className="flex justify-between"><span>v4 published</span><Badge>Active</Badge></div>
-                <div className="flex justify-between"><span>v3</span><span>Retired</span></div>
-                <p>This message is confidential and intended only for the named recipient.</p>
-              </CardContent>
-            </Card>
-          </div>
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <Card>
-              <CardHeader><CardTitle>Gmail push preview</CardTitle></CardHeader>
-              <CardContent className="space-y-3 text-sm text-slate">
-                <p>Maya Chen · no signature → company standard</p>
-                <p>James Okonkwo · no signature → field signature</p>
-                <p>Confirm count required before any write.</p>
-              </CardContent>
-            </Card>
-            <div>
-              <p className="text-sm text-slate">Gmail push</p>
-              <h2 className="mt-2 text-3xl text-ink">Preview the diff, then confirm the count.</h2>
-              <p className="mt-3 leading-7 text-slate">SignOps writes signatures with gmail.settings.basic. Nothing is written until IT confirms.</p>
-            </div>
-          </div>
-          <div className="grid items-center gap-8 lg:grid-cols-2">
-            <div>
-              <p className="text-sm text-slate">Outlook add-in</p>
-              <h2 className="mt-2 text-3xl text-ink">Insert the signature on compose.</h2>
-              <p className="mt-3 leading-7 text-slate">The add-in is off by default and holds no Microsoft Graph permission. Docs record live verification in Outlook on the web. Test other clients in your tenant.</p>
-            </div>
-            <ClientFrame sig={SIGNATURES[0]} client="outlook" />
-          </div>
+      <section className="py-16 lg:py-24">
+        <div className="wrap space-y-20 lg:space-y-28">
+          <FeatureRow kicker="Your design" title="Your brand, exactly as you meant it." visual={<BrandControlVisual />}>
+            <p>Arrange your logo, photos, contact details, buttons and banner on screen. No code needed.</p>
+            <p>Check how it looks on computers and phones, and on light and dark screens, before anyone uses it. Then lock it, so the design stays the design.</p>
+          </FeatureRow>
+          <FeatureRow flip kicker="Accurate details" title="Nobody types their own job title again." visual={<DetailsVisual />}>
+            <p>Every employee’s details fill in from the Microsoft or Google accounts you already have. A spreadsheet works too.</p>
+            <p>When someone moves up or changes number, update it in one place. SignOps can check for changes on a schedule you choose, and it never alters your company records.</p>
+          </FeatureRow>
+          <FeatureRow kicker="Different teams" title="The right signature for the right conversation." visual={<TeamsVisual />}>
+            <p>Invite sales prospects to book a call. Point customers to your help center. Keep leadership simple.</p>
+            <p>In Outlook, you can also use a shorter signature for replies, or for email between colleagues.</p>
+          </FeatureRow>
+          <FeatureRow flip kicker="Multiple brands" title="More than one brand? Give each its own look." visual={<MultiBrandVisual />}>
+            <p>Run several brands or divisions inside one company, each with its own logo, colors and links. People get the look that matches the business they write for.</p>
+          </FeatureRow>
+          <FeatureRow kicker="Legal wording" title="One approved notice. No outdated copies." visual={<LegalVersions />}>
+            <p>Publish your confidentiality or company wording once. When it changes, replace it once and keep the old version on record.</p>
+            <p>Your technical team can also have Microsoft or Google add the notice to outgoing email automatically, including email sent from phones.</p>
+          </FeatureRow>
+          <FeatureRow flip kicker="In Gmail" title="Nothing changes until you say so." visual={<ApprovalVisual />}>
+            <p>See who will be updated and what will change, then approve it. SignOps updates everyone’s Gmail signature for them.</p>
+            <p>Nobody has to follow instructions, and nobody gets missed because they were too busy.</p>
+          </FeatureRow>
+          <FeatureRow kicker="In Outlook" title="They start writing. The signature is already there." visual={<OutlookVisual />}>
+            <p>Your employee’s signature appears when they open a new message or a reply, so they see what the customer will see.</p>
+            <p className="text-sm leading-6">We’ve confirmed this in Outlook on the web. Try the desktop and phone versions your team uses before a full launch.</p>
+          </FeatureRow>
         </div>
       </section>
-
-      <section className="bg-fog py-16">
+      <section id="pro" className="bg-fog py-16 lg:py-24">
         <div className="wrap">
-          <p className="text-sm text-slate">Pro and MSP</p>
-          <h2 className="mt-2 text-3xl text-ink">Commercial extensions are labeled, and separate.</h2>
-          <p className="mt-3 max-w-2xl text-slate">Private signops-pro is v0.1.0-alpha and wraps open core v0.4.0. The public core is v0.6.0. The public README still points to a waitlist.</p>
+          <Badge className="bg-sienna text-white">Pro</Badge>
+          <h2 className="mt-4 max-w-2xl text-3xl leading-tight text-balance text-ink sm:text-4xl">What’s planned for Pro.</h2>
+          <p className="mt-3 max-w-2xl leading-7 text-slate">These aren’t available to buy today. Join the waitlist to tell us which matters most to your business.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card><CardHeader><CardTitle>Open core</CardTitle></CardHeader><CardContent className="text-slate">v0.6.0. Designer, directory sync, rules, brand kits, Gmail push, Outlook add-in, legal notices.</CardContent></Card>
-            <Card><CardHeader><CardTitle>Pro alpha</CardTitle></CardHeader><CardContent className="text-slate">Private repository. Scheduled campaigns are listed there, not in the public core.</CardContent></Card>
-            <Card><CardHeader><CardTitle>MSP alpha</CardTitle></CardHeader><CardContent className="text-slate">Private and early. This site does not sell an MSP plan.</CardContent></Card>
-            <Card><CardHeader><CardTitle>Waitlist</CardTitle></CardHeader><CardContent className="text-slate">The public README points to a GitHub waitlist issue, not a checkout.</CardContent></Card>
+            {[
+              ["Scheduled campaigns", "Set banners to start, stop and rotate on their own, and see how many people click."],
+              ["Second approval", "Ask another person to sign off before an important change goes out."],
+              ["Several companies", "Look after signatures for a group of separate businesses or clients."],
+              ["We run it for you", "Use SignOps without looking after the setup yourself."],
+            ].map(([title, copy]) => (
+              <Card key={title}><CardHeader><p className="text-xs font-medium text-sienna">Pro, planned</p><CardTitle className="font-heading text-2xl">{title}</CardTitle></CardHeader><CardContent className="leading-7 text-slate">{copy}</CardContent></Card>
+            ))}
           </div>
+          <div className="mt-8"><CtaLink to={WAITLIST_URL} variant="outline">Join the Pro waitlist</CtaLink></div>
         </div>
       </section>
-
       <CtaBand
-        title="See the signatures those templates can produce."
-        lead="The gallery uses fictional people and Outlook-safe HTML."
-        actions={
-          <>
-            <Link to="/signatures" className={cn(buttonVariants(), "bg-sienna text-white hover:bg-sienna/90")}>Open the gallery</Link>
-            <Link to="/compare" className={cn(buttonVariants({ variant: "outline" }), "border-sienna text-sienna")}>Compare with Exclaimer</Link>
-          </>
-        }
+        title="Picture your logo on it."
+        lead="Browse nine finished designs for businesses like yours."
+        actions={<><CtaLink to="/signatures" variant="warm">See the gallery</CtaLink><CtaLink to="/cost" variant="warm-outline">See what it costs</CtaLink></>}
       />
     </>
   )
