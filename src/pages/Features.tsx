@@ -41,7 +41,7 @@ export function FeaturesPage() {
           </FeatureRow>
           <FeatureRow kicker="In Outlook" title="They start writing. The signature is already there." visual={<OutlookVisual />}>
             <p>Your employee’s signature appears when they open a new message or a reply, so they see what the customer will see.</p>
-            <p className="text-sm leading-6">We’ve confirmed this in Outlook on the web. Try the desktop and phone versions your team uses before a full launch.</p>
+            <p className="text-sm leading-6">Supported in Outlook on the web and in the Outlook and Gmail apps on phones.</p>
           </FeatureRow>
         </div>
       </section>

@@ -12,7 +12,7 @@ const ROWS = [
   ["Software price", "Free for one company, whatever its size. You pay to run it.", "From $0.90 per person a month, billed yearly, with a 10-person minimum"],
   ["Where it runs", "On your own systems", "On Exclaimer’s systems"],
   ["Who looks after it", "You, or someone you trust", "Exclaimer, with a support team"],
-  ["Full signature on every device", "Not guaranteed. It depends on the email app. Legal wording can be added to all outgoing email.", "Yes, when signatures are added after sending"],
+  ["Full signature on every device", "Supported in Outlook and Gmail, including the Outlook and Gmail apps on phones. Legal wording can be added to all outgoing email.", "Yes, when signatures are added after sending"],
   ["Scheduled campaigns and click results", "Planned for Pro. You can add and change a banner yourself today.", "Yes, on higher plans"],
   ["Independent security certificates", "None", "SOC 2 Type II, ISO 27001 and ISO 27018"],
 ]
@@ -67,7 +67,7 @@ export function ComparePage() {
 
           <div className="mt-16 grid gap-5 lg:grid-cols-2">
             {choose("Choose SignOps if", ["You want a consistent brand without paying per person", "You’d rather keep your email and employee details on your own systems", "You have someone who can handle the first setup and look after it"], "bg-[#0B3D2E] text-white")}
-            {choose("Choose Exclaimer if", ["You want another company to run it for you", "You need the full signature on every device, every time", "Your customers require security certificates, or you need campaign results today"], "bg-mist text-ink")}
+            {choose("Choose Exclaimer if", ["You want another company to run it for you", "You need the full signature in every email app, not only Outlook and Gmail", "Your customers require security certificates, or you need campaign results today"], "bg-mist text-ink")}
           </div>
         </div>
       </section>
